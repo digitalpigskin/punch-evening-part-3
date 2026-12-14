@@ -1,0 +1,122 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: hygiene (no game data)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Reject game data, firmware and generated code
+        run: |
+          set -euo pipefail
+          bad=$(git ls-files | grep -iE '\.(iso|xiso|xbe|xex|bin|hxs|xmv|xpr|bik|qcow2|bmp|ppm|raw|dump)$|^(assets|generated|out|local|runlogs|oracle)/' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Forbidden files are tracked (see CONTRIBUTING.md):"; echo "$bad"; exit 1
+          fi
+      - name: Reject large files (> 1 MiB)
+        run: |
+          set -euo pipefail
+          big=$(git ls-files -s | awk '$1 != "160000" {print $4}' | xargs -r du -k | awk '$1 > 1024 {print $2}')
+          if [ -n "$big" ]; then echo "::error::Files over 1 MiB:"; echo "$big"; exit 1; fi
+      - name: Reject decompiler output and opcode-byte listings
+        run: |
+          set -euo pipefail
+          hits=$(git grep -nE '\b(FUN|DAT|LAB)_[0-9a-fA-F]{8}\b.*[({;=]|^[0-9a-fA-F]{6,8}:? +([0-9a-fA-F]{2} ){2,}' -- ':!.github/' || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Looks like pasted decompiler/disassembler output:"; echo "$hits"; exit 1
+          fi
+
+  host-tools:
+    name: host-tools (Linux)
+    runs-on: ubuntu-24.04
+    env:
+      # While the SDK repo is private, CI reads it with a read-only deploy key stored in this
+      # secret. Without the secret the build steps are skipped (not failed).
+      HAS_SDK_KEY: ${{ secrets.SDK_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: SDK access not configured
+        if: env.HAS_SDK_KEY != 'true'
+        run: echo "::notice::SDK_DEPLOY_KEY secret not set; skipping the host-tools build."
+      - name: Check out the private SDK submodule with its deploy key
+        if: env.HAS_SDK_KEY == 'true'
+        env:
+          SDK_DEPLOY_KEY: ${{ secrets.SDK_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SDK_DEPLOY_KEY" > ~/.ssh/sdk_key
+          chmod 600 ~/.ssh/sdk_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          git submodule init
+          git config submodule.sdk.url git@github.com:digitalpigskin/XboxXBERecomp.git
+          GIT_SSH_COMMAND='ssh -i ~/.ssh/sdk_key -o IdentitiesOnly=yes' git submodule update --depth 1
+          rm -f ~/.ssh/sdk_key
+      - name: Install build tools
+        if: env.HAS_SDK_KEY == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build python3
+      - name: Configure host tools
+        if: env.HAS_SDK_KEY == 'true'
+        run: cmake --preset host-tools
+      - name: Build host tools
+        if: env.HAS_SDK_KEY == 'true'
+        run: cmake --build --preset host-tools
+      - name: Python tools parse
+        run: python3 -m py_compile tools/*.py
+
+  host-tools-windows:
+    name: host-tools (Windows)
+    runs-on: windows-2022
+    env:
+      HAS_SDK_KEY: ${{ secrets.SDK_DEPLOY_KEY != '' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: SDK access not configured
+        if: env.HAS_SDK_KEY != 'true'
+        run: echo "::notice::SDK_DEPLOY_KEY secret not set; skipping the Windows host-tools build."
+      - name: Check out the private SDK submodule with its deploy key
+        if: env.HAS_SDK_KEY == 'true'
+        env:
+          SDK_DEPLOY_KEY: ${{ secrets.SDK_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SDK_DEPLOY_KEY" > ~/.ssh/sdk_key
+          chmod 600 ~/.ssh/sdk_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          git submodule init
+          git config submodule.sdk.url git@github.com:digitalpigskin/XboxXBERecomp.git
+          GIT_SSH_COMMAND='ssh -i ~/.ssh/sdk_key -o IdentitiesOnly=yes' git submodule update --depth 1
+          rm -f ~/.ssh/sdk_key
+      - name: MSVC environment (clang links against the MSVC runtime and Windows SDK)
+        if: env.HAS_SDK_KEY == 'true'
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Configure host tools
+        if: env.HAS_SDK_KEY == 'true'
+        run: cmake --preset windows-host-tools
+      - name: Build host tools
+        if: env.HAS_SDK_KEY == 'true'
+        run: cmake --build --preset windows-host-tools
+      # The game itself needs default.xbe (generated code, the image hash) and cannot build here.
+      - name: build.ps1 parses
+        shell: pwsh
+        run: |
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/build.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors) { $errors | ForEach-Object { "::error file=build.ps1,line=$($_.Extent.StartLineNumber)::$($_.Message)" }; exit 1 }
+      - name: Python tools parse
+        run: python -m py_compile tools/*.py
