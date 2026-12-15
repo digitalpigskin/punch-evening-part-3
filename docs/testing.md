@@ -65,5 +65,7 @@ Menus sample input slowly; hold presses for about 0.4 s.
   (`texture_pack = true`) draws `textures/<anything>_<hash>.png` in their place, at any size. The
   hash is of the texture's contents, so names hold across runs. Vulkan only for now. Dumps and
   packs are game data: they stay out of the repository.
+- Resolution (Desktop, 720p, 1080p, 1440p, 4K at 16:9: `width`/`height`) and render resolution
+  (`render_percent`: 100, 75, 67, 50) apply at once.
 - Frame rate 60 or 30 (`frame_lock` in settings.toml) applies at once. 30 draws and shows every second
   frame while the game keeps its full speed; `fps_cap = 30` would slow the game down instead.

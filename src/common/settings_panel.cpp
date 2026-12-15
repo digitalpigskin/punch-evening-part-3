@@ -32,6 +32,8 @@ struct Item {
     std::initializer_list<uint32_t> choices = {};
     const char* unit = "";
     uint32_t running = 0;  // a choice the renderer read at start: a different one applies on the next start
+    const char* zero = "Off";   // how a value of 0 reads
+    void (*after)() = nullptr;  // runs after the value changed
 };
 
 // a choice one step on (dir 1) or back (-1), wrapping; a value not among them goes to the first
@@ -40,6 +42,14 @@ void Step(const Item& it, int dir) {
     auto at = std::find(c.begin(), c.end(), *it.value);
     int i = at == c.end() ? 0 : int(at - c.begin()) + dir;
     *it.value = c[size_t((i + int(c.size())) % int(c.size()))];
+    if (it.after) it.after();
+}
+
+// the resolution is a 16:9 height (0 the desktop's): the width follows, and the window is told
+void ApplyResolution() {
+    app::Settings& s = app::Get();
+    s.width = s.height ? s.height * 16 / 9 : 0;
+    app::ApplyDisplay();
 }
 
 // the MSAA sample count the renderer started with
@@ -89,6 +99,11 @@ void Draw() {
     StartMsaa();
     const Item items[] = {
         {"Show frame rate", "The presented frames a second, top right.", &g_show_fps},
+        {"Resolution", "The 16:9 picture the game is drawn for. Borderless shows it scaled to the screen, so 4K on a 1080p "
+                       "screen is drawn at 4K and scaled down.", nullptr, &s.height, {0, 720, 1080, 1440, 2160}, "p", s.height,
+         "Desktop", ApplyResolution},
+        {"Render resolution", "Of the resolution above. Lower draws fewer pixels on a GPU that cannot keep up.", nullptr,
+         &s.render_percent, {100, 75, 67, 50}, "%", s.render_percent},
         {"Frame rate", "30 draws every second frame, for a GPU that cannot hold 60; the game keeps its full speed.", nullptr,
          &s.frame_lock, {60, 30}, " fps", s.frame_lock},
         {"Anti-aliasing (MSAA)", "Smooths edges and thin lines such as the ring ropes. About 2x the GPU time at 4x.", nullptr,
@@ -138,7 +153,7 @@ void Draw() {
             } else {
                 char shown[32];
                 if (*it.value) std::snprintf(shown, sizeof shown, "%u%s", *it.value, it.unit);
-                else std::snprintf(shown, sizeof shown, "Off");
+                else std::snprintf(shown, sizeof shown, "%s", it.zero);
                 char line[96];
                 std::snprintf(line, sizeof line, "%s:  < %s >", it.label, shown);
                 if (ImGui::Selectable(line, false)) {
@@ -159,7 +174,7 @@ void Draw() {
         }
         ImGui::Separator();
         ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-        ImGui::TextWrapped("Saved to settings.toml. Frame rate 60, everything else off by default.");
+        ImGui::TextWrapped("Saved to settings.toml. Defaults: desktop resolution, 100%%, 60 fps, the rest off.");
         ImGui::TextWrapped("D-pad: move, left/right change   A: toggle   B, F1 or both sticks: close");
         ImGui::PopStyleColor();
     }
