@@ -53,3 +53,21 @@ record (identical to 5558's), so the matcher now finds it on its own.
 
 Seen by dumping the atlas with `XBE_VK_DUMP_TEX=1 XBE_DUMP_TEX_ADDR=0x8345C180` (logged `pal=00000000`)
 after `XBE_VK_DEBUG_PRESENT` named it as the texture of every HUD quad.
+
+## Speech is on the centre channel of a 6-channel buffer
+
+The game mixes its own audio into one looping 6-channel PCM buffer (mix bins 0-5). The ring
+announcer, commentary and coach are on channel 2, the centre; music is on the front pair. The SDK's
+mixer used to read only channels 0 and 1 of a voice, so every voice was silent while the music
+played. A per-channel level trace showed the centre carrying -14 to -20 dB of speech, starting just
+after each read of `comdat.big`, `radat.big` or `trndat.big`. SDK #70 mixes every channel, each pair
+on its own run of mix bins, folded to stereo.
+
+## Entrances run at presentation interval 2
+
+For the pre-fight entrances and the end of each round the game stores
+`D3DRS_PRESENTATIONINTERVAL = 2` in the library's render-state table (inline, as a deferred state),
+so the console shows them at 30 fps. The SDK used to pace every swap at 60, which played them at
+double speed (the entrances took 28 s instead of 56 s). SDK #71 reads the interval at each swap and
+holds the frame for that many vblanks; the log notes each change
+(`d3d: presentation interval N at present P`).

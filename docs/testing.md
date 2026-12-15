@@ -52,3 +52,16 @@ Menus sample input slowly; hold presses for about 0.4 s.
   a second and each present slower than 20 ms with what that frame did.
 - Periodic frame captures (`XBE_VK_CAPTURE_EVERY`) cost a frame now and then; leave them off when
   measuring pacing.
+
+## Settings panel and texture packs
+
+- F1, or both thumbsticks clicked together, opens the recomp's settings panel in the game window:
+  show frame rate, anti-aliasing (MSAA off, 2x, 4x, 8x; applies on the next start), texture pack,
+  dump textures. D-pad moves, left/right changes a choice, A toggles, B closes; the mouse works
+  too. Each option is off by default and saved to `settings.toml` when it changes. The game gets a
+  released controller while the panel is open (it is not paused: pause with Start first).
+- Dump textures (`texture_dump = true`) writes each colour texture the game draws, once, to
+  `textures/dump/<format>_<w>x<h>_<hash>.png` beside the executable. Texture pack
+  (`texture_pack = true`) draws `textures/<anything>_<hash>.png` in their place, at any size. The
+  hash is of the texture's contents, so names hold across runs. Vulkan only for now. Dumps and
+  packs are game data: they stay out of the repository.

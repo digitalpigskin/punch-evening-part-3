@@ -1,6 +1,7 @@
 #include "app/app.h"
 #include "common/fps_overlay.h"
 #include "common/pad_script.h"
+#include "common/settings_panel.h"
 
 // What the runtime asks of the game. Strings must be set; hooks left out stay null.
 const app::GameInfo app::kGame = {
@@ -14,5 +15,8 @@ const app::GameInfo app::kGame = {
     .images = {{"default.xbe", "PunchEvening"}},
     .options = {{"show_fps", &g_show_fps, nullptr}},  // settings.toml, off by default (fps_overlay.cpp)
     .ui = DrawOverlay,
-    .pad = pad_script::Apply,
+    .pad = [](int port, input::Pad& pad) {
+        pad_script::Apply(port, pad);
+        settings_panel::Pad(port, pad);
+    },
 };
