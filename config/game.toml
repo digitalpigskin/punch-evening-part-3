@@ -11,9 +11,12 @@ code_sections = [".text", "XNET", "XONLINE", "D3D", "D3DX", "XGRPH", "DSOUND", "
 
 # extra entry points
 [functions]
+"0x0044C32A" = ""
 
 # functions the host replaces or calls by name, 0 where the image has none
 [symbols]
+_setjmp3                                             = 0x328640
+longjmp                                              = 0x3285C4
 _CIacos                                              = 0x325ACC
 _CIasin                                              = 0x325CB8
 accept                                               = 0x402FE7
