@@ -89,6 +89,8 @@ void Draw() {
     StartMsaa();
     const Item items[] = {
         {"Show frame rate", "The presented frames a second, top right.", &g_show_fps},
+        {"Frame rate", "30 draws every second frame, for a GPU that cannot hold 60; the game keeps its full speed.", nullptr,
+         &s.frame_lock, {60, 30}, " fps", s.frame_lock},
         {"Anti-aliasing (MSAA)", "Smooths edges and thin lines such as the ring ropes. About 2x the GPU time at 4x.", nullptr,
          &s.msaa, {0, 2, 4, 8}, "x", StartMsaa()},
         {"Texture pack", "Draws textures/<name>.png beside the executable in place of the game's own textures.", &s.texture_pack},
@@ -157,7 +159,7 @@ void Draw() {
         }
         ImGui::Separator();
         ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-        ImGui::TextWrapped("Each is off by default and saved to settings.toml.");
+        ImGui::TextWrapped("Saved to settings.toml. Frame rate 60, everything else off by default.");
         ImGui::TextWrapped("D-pad: move, left/right change   A: toggle   B, F1 or both sticks: close");
         ImGui::PopStyleColor();
     }
