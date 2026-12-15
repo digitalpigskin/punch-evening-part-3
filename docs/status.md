@@ -15,8 +15,8 @@ XDK library in the image is build 5849, so `config/game.toml` uses `xdk = 5849`.
 | Front end | Every main-menu mode and options screen opens and works with a controller; see Function coverage below. |
 | In game | Full fights to a decision in Play Now, ESPN Classic, Hard Hits and Career, one and two players. 60 fps, host render about 3 ms per frame (198 draws). Entrances and round ends run at 30 fps as the game asks (presentation interval 2, SDK #71). |
 | Audio | The game mixes into one 6-channel buffer; the SDK mixes all six (SDK #70), so the ring announcer, commentary and coach (centre channel) are heard. Before that only the front pair played and every voice was silent. Mixed output recorded with `XBE_DSOUND_DUMP`; heard by hand in fights. |
-| Performance | In a fight at 60 fps the whole process uses about 39% of one core (game thread 18%, render thread 17%); the host renders a frame in about 3.2 ms. Pacing at the main menu: no frame over 20 ms in 109 s. Memory flat at 195 MB over a 10-minute fight. AMD Ryzen 5 5600X, Radeon RX 6800, Linux, Vulkan. |
-| Windows build | Host tools only. |
+| Performance | In a fight the game rewrites four 512 KB A8R8G8B8 textures in about two frames of three; uploading them costs about 0.4 ms a frame since SDK #78 (0.9 ms before). In a fight at 60 fps the whole process uses about 39% of one core (game thread 18%, render thread 17%); the host renders a frame in about 3.2 ms. Pacing at the main menu: no frame over 20 ms in 109 s. Memory flat at 195 MB over a 10-minute fight. AMD Ryzen 5 5600X, Radeon RX 6800, Linux, Vulkan. On an RTX 3060 (Linux, Vulkan), 17 frames over 20 ms in 35 s of a fight, from 72 before SDK #78. |
+| Windows build | `build.ps1` builds the game (SDL host, Vulkan and Direct3D 12; SDK #77). A scripted Play Now fight holds 60 fps on both renderers with no errors, entrances at interval 2, MSAA 4x at 60 fps, and the settings panel saves its choice. |
 
 ## Open
 

@@ -71,3 +71,11 @@ so the console shows them at 30 fps. The SDK used to pace every swap at 60, whic
 double speed (the entrances took 28 s instead of 56 s). SDK #71 reads the interval at each swap and
 holds the frame for that many vblanks; the log notes each change
 (`d3d: presentation interval N at present P`).
+
+## Four textures are rewritten from the CPU during a fight
+
+In a fight the game rewrites four swizzled A8R8G8B8 textures (two 512x256, two 256x512, 512 KB
+each) in about two frames of three, locking each one before it writes. A full hash at each upload
+showed that every re-upload is a real change, so they cannot be skipped. Converting them texel by
+texel was most of the upload cost; SDK #78 copies 32-bit texels whole (byte-identical output), which
+halved upload time on the Radeon and cut frames over 20 ms on the RTX 3060 from 72 to 17 in 35 s.
