@@ -39,3 +39,17 @@ decode each range into draws.
 
 **Verified.** Frames captured every 300 presents show the logo, the title screen and
 attract-mode fights. Before the change, the same captures were a single colour.
+
+## P8 textures need `D3DDevice_SetPalette` bound
+
+The fight HUD (health and stamina meters and their frames) is drawn from a 256x256 P8 atlas. The 5849
+signature set had no `D3DDevice_SetPalette` record, so the game's own copy at `0x435BD0` ran. It
+stores the palette at device `+0xF98` and pushes NV2A method `0x1B20 + stage * 0x40`, but the HLE
+state the renderer reads never received it. The atlas was then decoded without a palette, and the
+raw indices showed as greys: white bar blocks with speckle, and stippled frames.
+
+`D3DDevice_SetPalette = 0x435BD0` in `config/game.toml` fixes it. The SDK's 5849 set gained the same
+record (identical to 5558's), so the matcher now finds it on its own.
+
+Seen by dumping the atlas with `XBE_VK_DUMP_TEX=1 XBE_DUMP_TEX_ADDR=0x8345C180` (logged `pal=00000000`)
+after `XBE_VK_DEBUG_PRESENT` named it as the texture of every HUD quad.

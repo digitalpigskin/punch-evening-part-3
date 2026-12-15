@@ -9,24 +9,52 @@ XDK library in the image is build 5849, so `config/game.toml` uses `xdk = 5849`.
 
 | Step | State |
 | --- | --- |
-| XDK symbols | 172 of 240 functions, 12 of 12 data found by `xbe_symbols`; `_setjmp3`, `longjmp`, `D3DDevice_BeginPush` and `D3DDevice_EndPush` named by hand. |
+| XDK symbols | 172 of 240 functions, 12 of 12 data found by `xbe_symbols`; `_setjmp3`, `longjmp`, `D3DDevice_BeginPush`, `D3DDevice_EndPush` and `D3DDevice_SetPalette` named by hand (the D3D three now have 5849 signatures in the SDK). |
 | Recompile | 41,648 functions, 498 jump tables, 3 setjmp continuations. Builds on Linux. |
 | Boot | Kernel, file system (disc image), D3D device on Vulkan, DirectSound. Loading screen draws and presents. |
-| Front end | Logo, title and attract-mode fights render at 60 fps (headless, Vulkan). Menus and input not yet checked. |
-| In game | Attract-mode fights render (boxers, ring, arena, crowd). Playable fights not yet reached. |
-| Audio | DirectSound buffers created and mixed; 177 voices. |
+| Front end | Every main-menu mode and options screen opens and works with a controller; see Function coverage below. |
+| In game | Full fights to a decision in Play Now, ESPN Classic, Hard Hits and Career, one and two players. 60 fps, host render about 3 ms per frame (198 draws). |
+| Audio | Mixed output recorded with `XBE_DSOUND_DUMP`: logo stings, menu music, crowd, impacts and commentary at plausible levels, no dropouts in continuous music. Not yet compared with the console by ear. |
+| Performance | In a fight at 60 fps the whole process uses about 39% of one core (game thread 18%, render thread 17%); the host renders a frame in about 3.2 ms. Pacing at the main menu: no frame over 20 ms in 109 s. Memory flat at 195 MB over a 10-minute fight. AMD Ryzen 5 5600X, Radeon RX 6800, Linux, Vulkan. |
 | Windows build | Host tools only. |
 
 ## Open
 
-- **Push-buffer methods still dropped.** With BeginPush/EndPush decoded, the walker drops four
-  methods, each written once at start-up: `0x0208`, `0x1710`, `0x1B20` and `0x1D7C`. Their
-  effect is not yet known.
+- **Push-buffer methods still dropped.** With BeginPush/EndPush decoded and SetPalette bound,
+  the walker drops three methods, each written once: `0x0208` and `0x1D7C` at start-up, `0x1710`
+  about a second later. (`0x1B20`, the stage 0 texture palette, was the fourth; it no longer
+  reaches the walker.) No screen checked so far shows an effect of the three.
+- **Menu transition.** One wipe between the title and Play Now showed an orange smear; whether
+  that is the original effect is not yet checked. It was not seen again in later runs.
+- **Deleting the active profile.** Its save is removed, but the Profile Manager keeps listing it
+  as active until another profile is made active. Not yet compared with the console.
 - **Unresolved XDK functions.** 68 names are 0 in `config/game.toml`. `.XTLID` shows that 30
   of them are not linked into the image, and the 4 Bink names have no section. Game code calls
   43 unnamed addresses in the D3D section, 7 in DSOUND and 8 in XGRPH directly; which of those
   the host must replace is open. The DSOUND exports running original code at boot are `B00A3`
   (`0x4677B6`), `B0067` (`0x4687E2`) and `B0080` (`0x468934`).
-- **CRT math.** `crt_sin`, `crt_cos`, `crt_tan`, `crt_atan`, `crt_sqrt`, `crt_log` and
-  `crt_log10` are unresolved, so the game's x87 math runs recompiled (see the SDK's
-  `runtime/xdk/crt_math.cpp` for why that is unreliable).
+- **CRT math (no action needed).** `crt_sin`, `crt_cos`, `crt_tan`, `crt_atan`, `crt_sqrt`,
+  `crt_log` and `crt_log10` are 0 because the image does not link them: the CRT's shared math
+  helpers are called only by `acos`, `asin` and `pow`, which are bound. Game code uses inline x87
+  instead (`fsin` 42, `fcos` 38, `fsqrt` 284, `fpatan` 26, `fyl2x` 27 sites), which the recompiler
+  translates.
+- **Unimplemented instructions (no action needed so far).** SSE2 integer instructions at
+  `0x31F62F`-`0x31F655` sit on a path the console's CPU (no SSE2) cannot take. The rest are in
+  data the analysis decoded as code. None has trapped in a run.
+
+## Function coverage
+
+Linux, Vulkan, headless, driven with `PE3_PAD_CMD` and checked frame by frame
+([testing.md](testing.md)). Every item below worked; the runs (more than an hour of play) logged no
+error or warning.
+
+| Area | Checked |
+| --- | --- |
+| Boot and profiles | Logos, title, attract mode. Create, save, load at start, make active, delete. Settings save, load, delete. Autosave overwrite prompts. Saves survive a restart. |
+| Options | Gameplay values (difficulty, rounds, round length, Display Type preset, HUD off) change, apply in fights and persist; Audio, EA Trax and Controller screens; Extras videos (`.nfx`), credits, record books. |
+| Play Now | Corner, roster browsing across weight classes, ratings, three unlocked venues; full fight with corner scenes, replay, judges' scores, fight totals, rematch. |
+| ESPN Classic | Nine rivalries, locked entries refuse selection; era look (black and white) in the fight. |
+| In fight | Pause menu: controller select, settings (camera change applies), fight totals, rematch, throw in the towel. |
+| Two players | Second controller joins at corner select, picks a boxer, controls it in the fight. |
+| Career | Create Champ editor (all tabs, face sculpting morphs the head); Career Central, Fight Store, Trophy Case, contracts, trainer, training games, career fight, record and purse, Edit Boxer, save, restart, retire, Hall of Fame, Rebuild a Legend. |
+| Game Modes | Hard Hits (button punching); Training: Combo Dummy, Heavy Bag, Weightlifting (partial stick pressure), Sparring lessons; Xbox Live fails cleanly ("Unable to load Gamertags") and returns to the title. |

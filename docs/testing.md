@@ -28,3 +28,27 @@ The launcher refuses SDL's dummy and offscreen video drivers; use `XBE_NO_LAUNCH
 - For a runtime change, run the game locally through the affected screens and describe the check
   in the pull request. Runtime changes in the SDK are checked on both Linux and Windows.
 - Periodic frame captures stall the next present; leave those frames out of timing numbers.
+
+## Driving the game without a controller
+
+- `PE3_PAD_SCRIPT=<file>`: timed presses on port 0, lines of `seconds buttons [seconds held]`.
+- `PE3_PAD_CMD=<file>`: write `buttons [seconds held]` to the file and it is pressed once, then the
+  file is removed. `CAPTURE` in place of buttons saves the next frame as F3 does. Combine it with `XBE_CAPTURE_DIR` and `XBE_VK_CAPTURE_EVERY` to look at a frame
+  and choose the next press.
+
+Buttons are joined by `+`: `UP DOWN LEFT RIGHT START BACK A B X Y BLACK WHITE LT RT`, `LTH RTH`
+(thumbstick clicks), `LS`/`LSU LSD LSL LSR` (left stick) and `RSU RSD RSL RSR` (right stick, which
+throws punches). Start the buttons with `P2+` to press them on the second controller, which is
+connected from the first such press. `NAME=level` presses partway: `LT=128` (analog buttons 0-255,
+stick axes -32767 to 32767).
+Menus sample input slowly; hold presses for about 0.4 s.
+
+## Frame rate
+
+- `show_fps = true` in `settings.toml` beside the executable draws the presented frame rate in the
+  top right corner of a windowed run (including `scripts/run-headless.sh`, which uses gamescope).
+  Runs with `XBE_HEADLESS=1` present offscreen and draw no overlay.
+- `XBE_PERF=1` logs the rate once a second. `XBE_VK_TRACE_PACING=1` logs frame-time statistics once
+  a second and each present slower than 20 ms with what that frame did.
+- Periodic frame captures (`XBE_VK_CAPTURE_EVERY`) cost a frame now and then; leave them off when
+  measuring pacing.
