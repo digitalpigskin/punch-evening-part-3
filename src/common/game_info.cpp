@@ -1,6 +1,7 @@
 #include "app/app.h"
 #include "common/fps_overlay.h"
 #include "common/pad_script.h"
+#include "common/quit_combo.h"
 #include "common/settings_panel.h"
 
 // What the runtime asks of the game. Strings must be set; hooks left out stay null.
@@ -18,5 +19,6 @@ const app::GameInfo app::kGame = {
     .pad = [](int port, input::Pad& pad) {
         pad_script::Apply(port, pad);
         settings_panel::Pad(port, pad);
+        quit_combo::Pad(port, pad);
     },
 };

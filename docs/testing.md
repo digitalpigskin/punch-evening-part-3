@@ -53,6 +53,16 @@ Menus sample input slowly; hold presses for about 0.4 s.
 - Periodic frame captures (`XBE_VK_CAPTURE_EVERY`) cost a frame now and then; leave them off when
   measuring pacing.
 
+## Quitting with a controller
+
+- On the main menu, L + R + Back held, then Start held with them for half a second, ends the game
+  as closing the window does (log: "quit: L + R + Back + Start held on the main menu", then
+  "Exit (0)"). While L + R + Back are held there, Start and Back are kept from the game, so a short
+  press doesn't pick Play Now. A row under the main menu's "(A) SELECT (Y) HELP" shows the four
+  buttons and EXIT. The combo does nothing and the row isn't shown on other screens, in a fight or
+  paused. Pad script check: `LT+RT+BACK+START 0.30` on the main menu stays there,
+  `LT+RT+BACK+START 0.80` quits.
+
 ## Settings panel and texture packs
 
 - F1, or both thumbsticks clicked together on any controller, opens the recomp's settings panel in

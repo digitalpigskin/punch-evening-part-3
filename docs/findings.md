@@ -93,3 +93,14 @@ only now and then on the pause screen.
 Also seen, not used: while a fight is played the word at `0x564f18` points to `0x565128`, and on the
 menus and the pause screen it points into the heap.
 
+
+## Menu text is handed over when a screen is built
+
+`0x262D33` receives each string a menu screen shows, as UTF-16 (second stack argument), once when
+the screen is built: titles, items, the button legend ("SELECT", "HELP", "BACK"), the music ticker.
+The text is not handed over again per frame, so a hook there sees screens change, not draws. The
+main menu is the only screen that sends "PLAY NOW", which makes it a main-menu marker: it is
+cleared by the next screen's text ("LOADING", "SELECT CORNER", the pause menu's items). Found by
+hooking every function that reads 16-bit characters and logging the ones handed "PLAY NOW",
+"SELECT" or "HELP" on the way to the main menu; this was the only one that sees every screen's
+text. The quit combo (`src/common/quit_combo.cpp`) uses it.
