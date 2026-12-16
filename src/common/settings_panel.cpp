@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cstddef>
 #include <cstdio>
 #include <initializer_list>
@@ -13,6 +14,8 @@
 
 #include "app/app.h"
 #include "common/fps_overlay.h"
+#include "core/log.h"
+#include "kernel/kernel.h"
 
 namespace settings_panel {
 namespace {
@@ -69,19 +72,56 @@ int StartUpscaling() {
 
 bool Open() { return g_open.load(); }
 
-void Pad(int port, input::Pad& pad) {
-    if (port != 0) {
-        if (g_open) pad = input::Pad{pad.connected};
-        return;
+namespace {
+
+// The game's fight clock: seconds of the fight scene, a float at 0x596668. It runs from the intro
+// on, stops while the pause menu is up, and stays put on the menus (docs/findings.md).
+constexpr uint32_t kFightClock = 0x596668;
+
+std::atomic<bool> g_clock_running{false};
+// ports whose buttons were maybe held when the panel closed: hidden from the game until released,
+// so the B that closed the panel can't also back out of the pause menu underneath
+std::atomic<uint32_t> g_settle{0};
+
+// once a UI frame: whether the fight clock moved in the last 300 ms. The pad hook runs only when
+// the game reads a controller, which it does rarely on some screens, so it can't keep this itself.
+void WatchClock() {
+    using Clock = std::chrono::steady_clock;
+    static uint32_t last = 0;
+    static Clock::time_point moved{};
+    const uint32_t now = kernel::R32(kFightClock);
+    if (now != last) {
+        last = now;
+        moved = Clock::now();
     }
-    static uint16_t lastButtons = 0;
+    g_clock_running = Clock::now() - moved < std::chrono::milliseconds(300);
+}
+
+// opening or closing: on closing, what is still held stays hidden from the game until released
+void SetOpen(bool open) {
+    if (open == g_open) return;
+    g_open = open;
+    if (!open) g_settle = 0xF;
+    LOGI("settings panel %s", open ? "opened" : "closed");
+}
+
+}  // namespace
+
+void Pad(int port, input::Pad& pad) {
+    if (port < 0 || port > 3) return;
+    static uint16_t lastButtons[4] = {};
     static bool lastA = false, lastB = false;
     const bool a = pad.analog[0] > 128, b = pad.analog[1] > 128;
-    const uint16_t pressed = uint16_t(pad.buttons & ~lastButtons);
+    const uint16_t pressed = uint16_t(pad.buttons & ~lastButtons[port]);
+    lastButtons[port] = pad.buttons;
     uint32_t e = 0;
-    // both thumbsticks clicked: the second of the two going down opens or closes the panel
-    if ((pad.buttons & 0xC0) == 0xC0 && (pressed & 0xC0)) e |= kToggle;
-    if (g_open) {
+    // both thumbsticks clicked on any controller: the second of the two going down opens or closes
+    // the panel. While the fight clock runs, the clicks are the game's and open nothing.
+    const bool chord = (pad.buttons & 0xC0) == 0xC0;
+    const bool sticks = chord && (g_open || !g_clock_running);
+    if (sticks && (pressed & 0xC0)) e |= kToggle;
+    if (chord && !sticks && (pressed & 0xC0)) LOGI("settings panel: both sticks clicked while the fight clock runs; left to the game");
+    if (g_open && port == 0) {
         if (pressed & 1) e |= kUp;
         if (pressed & 2) e |= kDown;
         if (pressed & 4) e |= kLeft;
@@ -89,12 +129,22 @@ void Pad(int port, input::Pad& pad) {
         if (a && !lastA) e |= kA;
         if (b && !lastB) e |= kB;
     }
-    lastButtons = pad.buttons;
-    lastA = a;
-    lastB = b;
+    if (port == 0) {
+        lastA = a;
+        lastB = b;
+    }
     if (e) g_presses |= e;
-    // the game sees a controller with nothing held while the panel is up, and not the clicks that open it
-    if (g_open || (pad.buttons & 0xC0) == 0xC0) {
+    // a port settles once it reads with no button held
+    bool settling = false;
+    if (g_settle & (1u << port)) {
+        bool held = pad.buttons & 0xFF;
+        for (uint8_t v : pad.analog) held |= v > 30;
+        if (held) settling = true;
+        else g_settle &= ~(1u << port);
+    }
+    // the game sees a controller with nothing held while the panel is up, not the clicks that open it,
+    // and not what was still held when it closed
+    if (g_open || sticks || settling) {
         const bool connected = pad.connected;
         pad = input::Pad{};
         pad.connected = connected;
@@ -102,6 +152,7 @@ void Pad(int port, input::Pad& pad) {
 }
 
 void Draw() {
+    WatchClock();
     app::Settings& s = app::Get();
     StartMsaa();
     StartUpscaling();
@@ -127,7 +178,7 @@ void Draw() {
     uint32_t e = g_presses.exchange(0);
     if (ImGui::IsKeyPressed(ImGuiKey_F1, false)) e |= kToggle;
     if (e & kToggle) {
-        g_open = !g_open;
+        SetOpen(!g_open);
         e = 0;
     }
     if (!g_open) return;
@@ -140,7 +191,7 @@ void Draw() {
         if (f.value) Step(f, e & kLeft ? -1 : 1), changed = true;
     }
     if (e & kB || ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
-        g_open = false;
+        SetOpen(false);
         return;
     }
 

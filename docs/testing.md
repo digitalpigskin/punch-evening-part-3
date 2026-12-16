@@ -55,11 +55,16 @@ Menus sample input slowly; hold presses for about 0.4 s.
 
 ## Settings panel and texture packs
 
-- F1, or both thumbsticks clicked together, opens the recomp's settings panel in the game window:
+- F1, or both thumbsticks clicked together on any controller, opens the recomp's settings panel in
+  the game window. F1 works at any time. The thumbstick click opens it only on a menu or while
+  paused: while the fight clock runs (intro and fight) the click is left to the game, and the log
+  says so ("both sticks clicked while the fight clock runs").
   show frame rate, anti-aliasing (MSAA off, 2x, 4x, 8x; applies on the next start), texture pack,
   dump textures. D-pad moves, left/right changes a choice, A toggles, B closes; the mouse works
   too. Each option is off by default and saved to `settings.toml` when it changes. The game gets a
-  released controller while the panel is open (it is not paused: pause with Start first).
+  released controller while the panel is open (it is not paused: pause with Start first), and a
+  button still held when it closes stays hidden from the game until released: closing with B on
+  fighter select stays there.
 - Dump textures (`texture_dump = true`) writes each colour texture the game draws, once, to
   `textures/dump/<format>_<w>x<h>_<hash>.png` beside the executable. Texture pack
   (`texture_pack = true`) draws `textures/<anything>_<hash>.png` in their place, at any size. The

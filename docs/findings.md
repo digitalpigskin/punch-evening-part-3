@@ -79,3 +79,17 @@ each) in about two frames of three, locking each one before it writes. A full ha
 showed that every re-upload is a real change, so they cannot be skipped. Converting them texel by
 texel was most of the upload cost; SDK #78 copies 32-bit texels whole (byte-identical output), which
 halved upload time on the Radeon and cut frames over 20 ms on the RTX 3060 from 72 to 17 in 35 s.
+
+## The fight clock
+
+A float at `0x596668` holds the seconds of the fight scene. It starts at the fight's intro, rises by
+one a second while the fight is played, stands still while the pause menu is up, and stays put on
+the menus. Found by comparing memory snapshots taken every 120 presents through a scripted Play Now
+fight paused and resumed twice; two runs gave the same address and the same behaviour. The settings
+panel reads it once a UI frame: a thumbstick click opens the panel only when the clock has not
+moved for 300 ms. The pad hook can't sample it itself, because the game reads the controller
+only now and then on the pause screen.
+
+Also seen, not used: while a fight is played the word at `0x564f18` points to `0x565128`, and on the
+menus and the pause screen it points into the heap.
+
