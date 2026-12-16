@@ -6,7 +6,7 @@ check it. Every switch is off when unset unless the last section says otherwise.
 Descriptions are the code comment that names the switch, where there is one; the
 code is the reference.
 
-119 switches.
+123 switches.
 
 | Switch | Kind | First read | Description |
 | --- | --- | --- | --- |
@@ -18,51 +18,51 @@ code is the reference.
 | `XBE_CAPTURE_DIR` | capture | `sdk/runtime/core/diag.h:21` |  |
 | `XBE_CAPTURE_PROBE` | capture | `sdk/runtime/core/diag.h:34` |  |
 | `XBE_CS_SPIN` | setting | `sdk/runtime/kernel/xboxkrnl.cpp:164` |  |
-| `XBE_D3D12_TRACE_GPU_TIME` | trace | `sdk/runtime/gpu/d3d12.cpp:4097` | XBE_D3D12_TRACE_GPU_TIME=1 (with XBE_VK_TRACE_PACING=1): GPU ms per present on the pacing line |
+| `XBE_D3D12_TRACE_GPU_TIME` | trace | `sdk/runtime/gpu/d3d12.cpp:4099` | XBE_D3D12_TRACE_GPU_TIME=1 (with XBE_VK_TRACE_PACING=1): GPU ms per present on the pacing line |
 | `XBE_DEBUG_VS` | debug | `sdk/runtime/xdk/d3d8.cpp:1418` |  |
 | `XBE_DSOUND_DUMP` | dump | `sdk/runtime/xdk/dsound.cpp:308` |  |
 | `XBE_DSOUND_DUMP_VOICES` | dump | `sdk/runtime/xdk/dsound.cpp:340` | Diagnostic: XBE_DSOUND_DUMP_VOICES=dir writes each voice's first channel before its levels, raw |
-| `XBE_DUMP_RAM_ON_STEP` | dump | `sdk/runtime/gpu/vulkan.cpp:3740` |  |
-| `XBE_DUMP_RAM_PATH` | dump | `sdk/runtime/gpu/vulkan.cpp:3692` | Diagnostic: XBE_DUMP_RAM_PATH=<file> + XBE_DUMP_RAM_PRESENT=<n> writes the |
-| `XBE_DUMP_RAM_PRESENT` | dump | `sdk/runtime/gpu/vulkan.cpp:3693` |  |
-| `XBE_DUMP_TEX_ADDR` | dump | `sdk/runtime/gpu/vulkan.cpp:1715` |  |
-| `XBE_DUMP_TEX_ALPHA` | dump | `sdk/runtime/gpu/vulkan.cpp:1743` |  |
-| `XBE_DUMP_TEX_LIMIT` | dump | `sdk/runtime/gpu/vulkan.cpp:1721` |  |
-| `XBE_DUMP_TEX_SIZE` | dump | `sdk/runtime/gpu/vulkan.cpp:1713` |  |
-| `XBE_FAST_UNTIL` | setting | `sdk/runtime/gpu/vulkan.cpp:2520` | XBE_FAST_UNTIL=<present>: preamble fast-forward. Skip all host draw work (uploads, pipelines, targets, diagnostics) before the target present to cut boot/men... |
+| `XBE_DUMP_RAM_ON_STEP` | dump | `sdk/runtime/gpu/vulkan.cpp:4207` |  |
+| `XBE_DUMP_RAM_PATH` | dump | `sdk/runtime/gpu/vulkan.cpp:4159` | Diagnostic: XBE_DUMP_RAM_PATH=<file> + XBE_DUMP_RAM_PRESENT=<n> writes the |
+| `XBE_DUMP_RAM_PRESENT` | dump | `sdk/runtime/gpu/vulkan.cpp:4160` |  |
+| `XBE_DUMP_TEX_ADDR` | dump | `sdk/runtime/gpu/vulkan.cpp:2001` |  |
+| `XBE_DUMP_TEX_ALPHA` | dump | `sdk/runtime/gpu/vulkan.cpp:2029` |  |
+| `XBE_DUMP_TEX_LIMIT` | dump | `sdk/runtime/gpu/vulkan.cpp:2007` |  |
+| `XBE_DUMP_TEX_SIZE` | dump | `sdk/runtime/gpu/vulkan.cpp:1999` |  |
+| `XBE_FAST_UNTIL` | setting | `sdk/runtime/gpu/vulkan.cpp:2824` | XBE_FAST_UNTIL=<present>: preamble fast-forward. Skip all host draw work (uploads, pipelines, targets, diagnostics) before the target present to cut boot/men... |
 | `XBE_FONT_ALPHA` | setting | `sdk/runtime/xdk/d3d8.cpp:2136` |  |
 | `XBE_FONT_ATEST` | setting | `sdk/runtime/xdk/d3d8.cpp:2174` |  |
 | `XBE_FONT_IDENTITY` | setting | `sdk/runtime/xdk/d3d8.cpp:2163` |  |
 | `XBE_FONT_NO_DEPTH` | disable | `sdk/runtime/xdk/d3d8.cpp:2135` |  |
 | `XBE_FONT_SCREEN` | setting | `sdk/runtime/xdk/d3d8.cpp:2154` |  |
-| `XBE_FONT_SCREEN_LOCAL` | setting | `sdk/runtime/gpu/vulkan.cpp:1912` |  |
-| `XBE_FONT_SCREEN_OFFSET` | setting | `sdk/runtime/gpu/vulkan.cpp:1918` |  |
+| `XBE_FONT_SCREEN_LOCAL` | setting | `sdk/runtime/gpu/vulkan.cpp:2198` |  |
+| `XBE_FONT_SCREEN_OFFSET` | setting | `sdk/runtime/gpu/vulkan.cpp:2204` |  |
 | `XBE_FONT_SYNC_TRANSFORMS` | setting | `sdk/runtime/xdk/d3d8.cpp:2147` |  |
 | `XBE_FONT_WHITE` | setting | `sdk/runtime/xdk/d3d8.cpp:2139` |  |
 | `XBE_FONT_WORLD` | setting | `sdk/runtime/xdk/d3d8.cpp:1938` |  |
-| `XBE_FONT_Z0` | setting | `sdk/runtime/gpu/vulkan.cpp:2824` |  |
-| `XBE_FONT_ZALWAYS` | setting | `sdk/runtime/gpu/vulkan.cpp:2628` |  |
+| `XBE_FONT_Z0` | setting | `sdk/runtime/gpu/vulkan.cpp:3129` |  |
+| `XBE_FONT_ZALWAYS` | setting | `sdk/runtime/gpu/vulkan.cpp:2933` |  |
 | `XBE_HEADLESS` | setting | `sdk/runtime/app/launcher_sdl.cpp:138` (+2 files) | a headless run (XBE_HEADLESS, or the older NCAA_HEADLESS) never shows the launcher |
 | `XBE_LAUNCHER_KEYS` | setting | `sdk/runtime/app/launcher_sdl.cpp:50` | e.g. down,a,pad_b |
 | `XBE_LAUNCHER_PICK` | setting | `sdk/runtime/app/launcher_sdl.cpp:112` | e.g. /games/disc.iso\|/tmp/roster.csv |
 | `XBE_LAUNCHER_SHOT` | capture | `sdk/runtime/app/launcher_sdl.cpp:97` | a folder for the BMPs |
-| `XBE_MSAA_AB` | setting | `sdk/runtime/gpu/d3d12.cpp:1547` (+1 files) | A/B (diagnostic): single-sampled on even blocks of n presents; a block's first frames may show the other mode's leftovers where the title draws over last fra... |
+| `XBE_MSAA_AB` | setting | `sdk/runtime/gpu/d3d12.cpp:1549` (+1 files) | A/B (diagnostic): single-sampled on even blocks of n presents; a block's first frames may show the other mode's leftovers where the title draws over last fra... |
 | `XBE_MUTE` | setting | `sdk/runtime/audio/sdl_audio.cpp:195` |  |
 | `XBE_NO_CALLBACK_ABI` | disable | `sdk/runtime/cpu/dispatch.cpp:96` |  |
 | `XBE_NO_CS_SPIN` | disable | `sdk/runtime/kernel/xboxkrnl.cpp:163` |  |
 | `XBE_NO_DEPTH_3D` | disable | `sdk/runtime/xdk/d3d8.cpp:1692` |  |
 | `XBE_NO_LAUNCHER` | disable | `sdk/runtime/app/launcher_sdl.cpp:136` | XBE_NO_LAUNCHER=1: straight into the game, as with --game |
-| `XBE_NO_QUAD` | disable | `sdk/runtime/gpu/vulkan.cpp:2203` |  |
+| `XBE_NO_QUAD` | disable | `sdk/runtime/gpu/vulkan.cpp:2491` |  |
 | `XBE_NO_STATE_DIRTY` | disable | `sdk/runtime/gpu/render_thread.cpp:551` |  |
-| `XBE_NO_SURFACE_CACHE` | disable | `sdk/runtime/gpu/vulkan.cpp:1807` |  |
+| `XBE_NO_SURFACE_CACHE` | disable | `sdk/runtime/gpu/vulkan.cpp:2093` |  |
 | `XBE_NO_TARGETED_WAKE` | disable | `sdk/runtime/kernel/objects.cpp:55` |  |
 | `XBE_NO_UI_ZWRITE` | disable | `sdk/runtime/xdk/d3d8.cpp:2122` |  |
-| `XBE_NO_UVRECT` | disable | `sdk/runtime/gpu/d3d12.cpp:3028` (+1 files) | XBE_NO_UVRECT=1: leave every stage unclamped, for bisecting a seam against the stock sampling |
+| `XBE_NO_UVRECT` | disable | `sdk/runtime/gpu/d3d12.cpp:3030` (+1 files) | XBE_NO_UVRECT=1: leave every stage unclamped, for bisecting a seam against the stock sampling |
 | `XBE_PERF` | perf | `sdk/runtime/core/diag.h:11` | XBE_PERF set: perf log lines once a second and the read-backs named |
 | `XBE_PRESERVE_ABI` | setting | `sdk/runtime/cpu/dispatch.cpp:91` |  |
-| `XBE_PROBE_AT` | setting | `sdk/runtime/gpu/vulkan.cpp:2537` |  |
-| `XBE_PROBE_EVERY` | setting | `sdk/runtime/gpu/vulkan.cpp:2533` |  |
-| `XBE_PROBE_READS` | setting | `sdk/runtime/gpu/vulkan.cpp:2531` |  |
+| `XBE_PROBE_AT` | setting | `sdk/runtime/gpu/vulkan.cpp:2841` |  |
+| `XBE_PROBE_EVERY` | setting | `sdk/runtime/gpu/vulkan.cpp:2837` |  |
+| `XBE_PROBE_READS` | setting | `sdk/runtime/gpu/vulkan.cpp:2835` |  |
 | `XBE_PROF_TITLE` | setting | `sdk/runtime/app/system_info.cpp:350` | XBE_PROF_TITLE=1: title frames over 20 ms log where the title thread's CPU went (tools/title_prof.py) |
 | `XBE_RENDERER` | setting | `sdk/runtime/app/main_sdl.cpp:362` |  |
 | `XBE_STATE_VERIFY` | setting | `sdk/runtime/gpu/render_thread.cpp:550` | XBE_STATE_VERIFY: every state piece compared, and a change no mark covered logged; XBE_NO_STATE_DIRTY: every |
@@ -71,20 +71,20 @@ code is the reference.
 | `XBE_TRACE_DSOUND_MIX` | trace | `sdk/runtime/xdk/dsound.cpp:634` | (this, mix bin, headroom 0-7) |
 | `XBE_TRACE_DSOUND_VOICES` | trace | `sdk/runtime/xdk/dsound.cpp:470` | XBE_TRACE_DSOUND_VOICES=1: one line per sounding voice with each census, to tell a voice |
 | `XBE_TRACE_DS_CURSOR` | trace | `sdk/runtime/xdk/dsound.cpp:173` |  |
-| `XBE_TRACE_FIELDGATE` | trace | `sdk/runtime/gpu/vulkan.cpp:3000` |  |
-| `XBE_TRACE_FIELD_MESH` | trace | `sdk/runtime/gpu/vulkan.cpp:2836` | Off by default: XBE_TRACE_FIELD_MESH=1 logs the field-family draws and the ground material. |
-| `XBE_TRACE_FIELD_TEX` | trace | `sdk/runtime/gpu/vulkan.cpp:2837` |  |
+| `XBE_TRACE_FIELDGATE` | trace | `sdk/runtime/gpu/vulkan.cpp:3305` |  |
+| `XBE_TRACE_FIELD_MESH` | trace | `sdk/runtime/gpu/vulkan.cpp:3141` | Off by default: XBE_TRACE_FIELD_MESH=1 logs the field-family draws and the ground material. |
+| `XBE_TRACE_FIELD_TEX` | trace | `sdk/runtime/gpu/vulkan.cpp:3142` |  |
 | `XBE_TRACE_FILEIO` | trace | `sdk/runtime/kernel/files.cpp:443` |  |
 | `XBE_TRACE_FILEIO_MATCH` | trace | `sdk/runtime/kernel/files.cpp:510` | XBE_TRACE_FILEIO_MATCH=<text>: every read or write of a file whose Xbox path contains <text>, |
-| `XBE_TRACE_FONT` | trace | `sdk/runtime/gpu/vulkan.cpp:3150` |  |
-| `XBE_TRACE_FONT_DRAW` | trace | `sdk/runtime/gpu/vulkan.cpp:3142` |  |
-| `XBE_TRACE_FONT_PALETTE` | trace | `sdk/runtime/gpu/vulkan.cpp:1676` |  |
+| `XBE_TRACE_FONT` | trace | `sdk/runtime/gpu/vulkan.cpp:3455` |  |
+| `XBE_TRACE_FONT_DRAW` | trace | `sdk/runtime/gpu/vulkan.cpp:3447` |  |
+| `XBE_TRACE_FONT_PALETTE` | trace | `sdk/runtime/gpu/vulkan.cpp:1962` |  |
 | `XBE_TRACE_MAP` | trace | `sdk/runtime/cpu/dispatch.cpp:78` |  |
 | `XBE_TRACE_MEM` | trace | `sdk/runtime/kernel/memory.cpp:36` |  |
 | `XBE_TRACE_PADWIN` | trace | `sdk/runtime/xdk/xapi.cpp:138` |  |
 | `XBE_TRACE_PUSHREC` | trace | `sdk/runtime/xdk/d3d8.cpp:1972` |  |
 | `XBE_TRACE_REGS` | trace | `sdk/runtime/cpu/dispatch.cpp:90` |  |
-| `XBE_TRACE_SURFACE_CACHE` | trace | `sdk/runtime/gpu/vulkan.cpp:1808` |  |
+| `XBE_TRACE_SURFACE_CACHE` | trace | `sdk/runtime/gpu/vulkan.cpp:2094` |  |
 | `XBE_TRACE_TIMELINE` | trace | `sdk/runtime/xdk/d3d8.cpp:1667` |  |
 | `XBE_TRACE_TRANSFORM` | trace | `sdk/runtime/xdk/d3d8.cpp:1270` |  |
 | `XBE_TRACE_UI_FRAME` | trace | `sdk/runtime/xdk/d3d8.cpp:1947` |  |
@@ -93,42 +93,46 @@ code is the reference.
 | `XBE_TRACE_UI_PANELS_FROM` | trace | `sdk/runtime/xdk/d3d8.cpp:1931` |  |
 | `XBE_TRACE_UI_QUADS` | trace | `sdk/runtime/xdk/d3d8.cpp:2077` |  |
 | `XBE_TRACE_UI_VERTS` | trace | `sdk/runtime/xdk/d3d8.cpp:2089` |  |
-| `XBE_TRACE_VISIBILITY` | trace | `sdk/runtime/gpu/d3d12.cpp:4295` (+2 files) |  |
+| `XBE_TRACE_VISIBILITY` | trace | `sdk/runtime/gpu/d3d12.cpp:4297` (+2 files) |  |
 | `XBE_TRACE_VIS_LAYOUT` | trace | `sdk/runtime/xdk/d3d8.cpp:1863` |  |
 | `XBE_TRACE_VSC78` | trace | `sdk/runtime/xdk/d3d8.cpp:468` | This is the API/inline-push boundary; a present number is a correlation aid, not an asynchronous renderer draw ID. |
 | `XBE_TRACE_VSCKEY` | trace | `sdk/runtime/xdk/d3d8.cpp:490` | Field-shader key constants: the field vertex program reads c96-c98 (world), c173 and c187-c190 (lights). Trace the stores to these registers so the field's t... |
 | `XBE_TRACE_VSC_FROM` | trace | `sdk/runtime/xdk/d3d8.cpp:470` |  |
-| `XBE_UV_TEXEL_SCALE` | setting | `sdk/runtime/gpu/vulkan.cpp:2005` |  |
-| `XBE_VIS_ASYNC` | setting | `sdk/runtime/gpu/d3d12.cpp:1166` | Diagnostic for now (#160): XBE_VIS_ASYNC=1 writes each visibility report once the GPU is past its draws, |
+| `XBE_UV_TEXEL_SCALE` | setting | `sdk/runtime/gpu/vulkan.cpp:2291` |  |
+| `XBE_VIS_ASYNC` | setting | `sdk/runtime/gpu/d3d12.cpp:1166` (+1 files) | XBE_VIS_ASYNC=0: visibility reports wait for the GPU, as before #160 |
 | `XBE_VIS_DROP` | setting | `sdk/runtime/xdk/d3d8.cpp:1847` | XBE_VIS_DROP=1 (diagnostic) drops the visibility methods entirely, |
-| `XBE_VIS_LEGACY` | setting | `sdk/runtime/gpu/vulkan.cpp:980` | XBE_VIS_LEGACY=1 (diagnostic) leaves every report pending, the pre-fix |
-| `XBE_VK_CAPTURE_EVERY` | capture | `sdk/runtime/gpu/d3d12.cpp:4674` (+1 files) |  |
-| `XBE_VK_CAPTURE_FROM` | capture | `sdk/runtime/gpu/d3d12.cpp:4675` (+1 files) | XBE_VK_CAPTURE_FROM also gates XBE_VK_DEBUG_DRAW, so a late scene can be logged at full speed until then. |
+| `XBE_VIS_LEGACY` | setting | `sdk/runtime/gpu/vulkan.cpp:1144` | XBE_VIS_LEGACY=1 (diagnostic) leaves every report pending, the pre-fix |
+| `XBE_VK_CAPTURE_EVERY` | capture | `sdk/runtime/gpu/d3d12.cpp:4676` (+1 files) |  |
+| `XBE_VK_CAPTURE_FROM` | capture | `sdk/runtime/gpu/d3d12.cpp:4677` (+1 files) | XBE_VK_CAPTURE_FROM also gates XBE_VK_DEBUG_DRAW, so a late scene can be logged at full speed until then. |
 | `XBE_VK_DEBUG` | debug | `sdk/runtime/gpu/vulkan.cpp:87` | ---- XBE_VK_DEBUG: validation layer + debug-utils messenger (mirrors XBE_D3D12_DEBUG) ---- |
-| `XBE_VK_DEBUG_DRAW` | debug | `sdk/runtime/gpu/vulkan.cpp:3096` |  |
-| `XBE_VK_DEBUG_PRESENT` | debug | `sdk/runtime/gpu/vulkan.cpp:2406` |  |
-| `XBE_VK_DEBUG_TEX` | debug | `sdk/runtime/gpu/vulkan.cpp:1666` |  |
-| `XBE_VK_DRAW_BBOX` | setting | `sdk/runtime/gpu/vulkan.cpp:2434` | XBE_VK_DRAW_BBOX=1: one host-pixel bbox over every vertex in the draw. Log-only diagnostic; the sampled vertex lines below only cover the first four. |
-| `XBE_VK_DUMP_FIELD_VERTS` | dump | `sdk/runtime/gpu/vulkan.cpp:3019` |  |
-| `XBE_VK_DUMP_POS_COUNTS` | dump | `sdk/runtime/gpu/vulkan.cpp:2679` | XBE_VK_DUMP_POS_COUNTS=3526,190: once per listed index count, write each vertex's input |
-| `XBE_VK_DUMP_TEX` | dump | `sdk/runtime/gpu/vulkan.cpp:1711` |  |
-| `XBE_VK_GATE_CAPTURE` | capture | `sdk/runtime/gpu/vulkan.cpp:3763` | XBE_VK_GATE_CAPTURE: arm the next gate flash capture after a completed one. |
-| `XBE_VK_GATE_DELAY` | setting | `sdk/runtime/gpu/vulkan.cpp:3091` |  |
+| `XBE_VK_DEBUG_DRAW` | debug | `sdk/runtime/gpu/vulkan.cpp:3401` |  |
+| `XBE_VK_DEBUG_MOTION` | debug | `sdk/runtime/gpu/vulkan.cpp:191` |  |
+| `XBE_VK_DEBUG_PRESENT` | debug | `sdk/runtime/gpu/vulkan.cpp:2694` |  |
+| `XBE_VK_DEBUG_TEX` | debug | `sdk/runtime/gpu/vulkan.cpp:1952` |  |
+| `XBE_VK_DRAW_BBOX` | setting | `sdk/runtime/gpu/vulkan.cpp:2722` | XBE_VK_DRAW_BBOX=1: one host-pixel bbox over every vertex in the draw. Log-only diagnostic; the sampled vertex lines below only cover the first four. |
+| `XBE_VK_DUMP_FIELD_VERTS` | dump | `sdk/runtime/gpu/vulkan.cpp:3324` |  |
+| `XBE_VK_DUMP_POS_COUNTS` | dump | `sdk/runtime/gpu/vulkan.cpp:2984` | XBE_VK_DUMP_POS_COUNTS=3526,190: once per listed index count, write each vertex's input |
+| `XBE_VK_DUMP_TEX` | dump | `sdk/runtime/gpu/vulkan.cpp:1997` |  |
+| `XBE_VK_GATE_CAPTURE` | capture | `sdk/runtime/gpu/vulkan.cpp:4230` | XBE_VK_GATE_CAPTURE: arm the next gate flash capture after a completed one. |
+| `XBE_VK_GATE_DELAY` | setting | `sdk/runtime/gpu/vulkan.cpp:3396` |  |
+| `XBE_VK_MOTION` | setting | `sdk/runtime/gpu/vulkan.cpp:198` |  |
 | `XBE_VK_REVERSED_Z` | setting | `sdk/runtime/gpu/d3d12.cpp:328` (+1 files) | XBE_VK_REVERSED_Z=0: normal depth; Vulkan only, reversed by default (#81) |
-| `XBE_VK_SHOT_TARGETS` | capture | `sdk/runtime/gpu/vulkan.cpp:3752` | XBE_VK_SHOT_TARGETS=1: also save every offscreen color target drawn this |
-| `XBE_VK_STEP_DETAIL_DRAWS` | capture | `sdk/runtime/gpu/vulkan.cpp:2709` | Optional deeper diagnostics for individual zero-based draw prefixes. The ordinary step log only samples four vertices and omits shader source. |
-| `XBE_VK_STEP_DRAWS` | capture | `sdk/runtime/gpu/vulkan.cpp:2573` | Optional draw-prefix captures for a single present. The numbers in the comma-separated list are zero-based Draw calls, captured before the call. |
-| `XBE_VK_STEP_ON_COUNT` | capture | `sdk/runtime/gpu/vulkan.cpp:2574` | Optional draw-prefix captures for a single present. The numbers in the comma-separated list are zero-based Draw calls, captured before the call. |
-| `XBE_VK_STEP_PRESENT` | capture | `sdk/runtime/gpu/vulkan.cpp:2572` | Optional draw-prefix captures for a single present. The numbers in the comma-separated list are zero-based Draw calls, captured before the call. |
-| `XBE_VK_STEP_TRIGGER` | capture | `sdk/runtime/gpu/vulkan.cpp:3840` |  |
-| `XBE_VK_TRACE_DRAW_COUNT` | trace | `sdk/runtime/gpu/vulkan.cpp:3119` | Diagnostic: log every draw with a given index count (e.g. the proof field mesh, 1464 indices) to test per-frame submission. Log-only, off by default. |
-| `XBE_VK_TRACE_DRAW_MINVERTS` | trace | `sdk/runtime/gpu/vulkan.cpp:3105` | Diagnostic: log every draw with at least N vertices (large meshes; field, stands) to test per-frame submission. Log-only, off by default. |
-| `XBE_VK_TRACE_GPU_TIME` | trace | `sdk/runtime/gpu/vulkan.cpp:1065` | Diagnostic: XBE_VK_TRACE_GPU_TIME=1 (with XBE_VK_TRACE_PACING=1) times every submitted |
-| `XBE_VK_TRACE_MIN_PRESENT` | trace | `sdk/runtime/gpu/vulkan.cpp:3106` | Diagnostic: log every draw with at least N vertices (large meshes; field, stands) to test per-frame submission. Log-only, off by default. |
-| `XBE_VK_TRACE_PACING` | trace | `sdk/runtime/gpu/d3d12.cpp:4160` (+2 files) | XBE_VK_TRACE_PACING=1, as the Vulkan renderer writes it (the name is kept so tools/run_check.py and docs/testing.md read either renderer's log): about once a... |
-| `XBE_VK_TRACE_PSO_STRIDES` | trace | `sdk/runtime/gpu/vulkan.cpp:2632` |  |
-| `XBE_VK_ZBIAS_INDEXED` | setting | `sdk/runtime/gpu/vulkan.cpp:2247` | XBE_VK_ZBIAS_INDEXED=<index count>:<steps>[,...]: push a triangle draw with exactly that many indices back by <steps> depth steps (the units of k.zbias) when... |
-| `XBE_VK_ZLESS_AS_LEQUAL` | setting | `sdk/runtime/gpu/vulkan.cpp:2232` | XBE_VK_ZLESS_AS_LEQUAL=1 (experiment): ties pass, to test coplanar z-fighting. |
+| `XBE_VK_SHOT_TARGETS` | capture | `sdk/runtime/gpu/vulkan.cpp:4219` | XBE_VK_SHOT_TARGETS=1: also save every offscreen color target drawn this |
+| `XBE_VK_STEP_DETAIL_DRAWS` | capture | `sdk/runtime/gpu/vulkan.cpp:3014` | Optional deeper diagnostics for individual zero-based draw prefixes. The ordinary step log only samples four vertices and omits shader source. |
+| `XBE_VK_STEP_DRAWS` | capture | `sdk/runtime/gpu/vulkan.cpp:2877` | Optional draw-prefix captures for a single present. The numbers in the comma-separated list are zero-based Draw calls, captured before the call. |
+| `XBE_VK_STEP_ON_COUNT` | capture | `sdk/runtime/gpu/vulkan.cpp:2878` | Optional draw-prefix captures for a single present. The numbers in the comma-separated list are zero-based Draw calls, captured before the call. |
+| `XBE_VK_STEP_PRESENT` | capture | `sdk/runtime/gpu/vulkan.cpp:2876` | Optional draw-prefix captures for a single present. The numbers in the comma-separated list are zero-based Draw calls, captured before the call. |
+| `XBE_VK_STEP_TRIGGER` | capture | `sdk/runtime/gpu/vulkan.cpp:4308` |  |
+| `XBE_VK_TAAU` | setting | `sdk/runtime/gpu/vulkan.cpp:208` |  |
+| `XBE_VK_TRACE_DRAW_COUNT` | trace | `sdk/runtime/gpu/vulkan.cpp:3424` | Diagnostic: log every draw with a given index count (e.g. the proof field mesh, 1464 indices) to test per-frame submission. Log-only, off by default. |
+| `XBE_VK_TRACE_DRAW_MINVERTS` | trace | `sdk/runtime/gpu/vulkan.cpp:3410` | Diagnostic: log every draw with at least N vertices (large meshes; field, stands) to test per-frame submission. Log-only, off by default. |
+| `XBE_VK_TRACE_GPU_TIME` | trace | `sdk/runtime/gpu/vulkan.cpp:1324` | Diagnostic: XBE_VK_TRACE_GPU_TIME=1 (with XBE_VK_TRACE_PACING=1) times every submitted |
+| `XBE_VK_TRACE_MIN_PRESENT` | trace | `sdk/runtime/gpu/vulkan.cpp:3411` | Diagnostic: log every draw with at least N vertices (large meshes; field, stands) to test per-frame submission. Log-only, off by default. |
+| `XBE_VK_TRACE_MOTION` | trace | `sdk/runtime/gpu/vulkan.cpp:3483` | XBE_VK_TRACE_MOTION=1: per frame, how many vertex program draws found last frame's, and how far their first |
+| `XBE_VK_TRACE_PACING` | trace | `sdk/runtime/gpu/d3d12.cpp:4162` (+2 files) | XBE_VK_TRACE_PACING=1, as the Vulkan renderer writes it (the name is kept so tools/run_check.py and docs/testing.md read either renderer's log): about once a... |
+| `XBE_VK_TRACE_PSO_STRIDES` | trace | `sdk/runtime/gpu/vulkan.cpp:2937` |  |
+| `XBE_VK_ZBIAS_INDEXED` | setting | `sdk/runtime/gpu/vulkan.cpp:2535` | XBE_VK_ZBIAS_INDEXED=<index count>:<steps>[,...]: push a triangle draw with exactly that many indices back by <steps> depth steps (the units of k.zbias) when... |
+| `XBE_VK_ZLESS_AS_LEQUAL` | setting | `sdk/runtime/gpu/vulkan.cpp:2520` | XBE_VK_ZLESS_AS_LEQUAL=1 (experiment): ties pass, to test coplanar z-fighting. |
 
 ## Read as on when unset
 

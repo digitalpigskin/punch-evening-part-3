@@ -34,6 +34,7 @@ struct Item {
     uint32_t running = 0;  // a choice the renderer read at start: a different one applies on the next start
     const char* zero = "Off";   // how a value of 0 reads
     void (*after)() = nullptr;  // runs after the value changed
+    int startFlag = -1;         // a flag the renderer read at start (0 or 1): a different one applies on the next start
 };
 
 // a choice one step on (dir 1) or back (-1), wrapping; a value not among them goes to the first
@@ -55,6 +56,12 @@ void ApplyResolution() {
 // the MSAA sample count the renderer started with
 uint32_t StartMsaa() {
     static const uint32_t v = app::Get().msaa;
+    return v;
+}
+
+// whether the renderer started with temporal upscaling
+int StartUpscaling() {
+    static const int v = app::Get().temporal_upscaling ? 1 : 0;
     return v;
 }
 
@@ -97,6 +104,7 @@ void Pad(int port, input::Pad& pad) {
 void Draw() {
     app::Settings& s = app::Get();
     StartMsaa();
+    StartUpscaling();
     const Item items[] = {
         {"Show frame rate", "The presented frames a second, top right.", &g_show_fps},
         {"Resolution", "The 16:9 picture the game is drawn for. Borderless shows it scaled to the screen, so 4K on a 1080p "
@@ -104,6 +112,9 @@ void Draw() {
          "Desktop", ApplyResolution},
         {"Render resolution", "Of the resolution above. Lower draws fewer pixels on a GPU that cannot keep up.", nullptr,
          &s.render_percent, {100, 75, 67, 50}, "%", s.render_percent},
+        {"Temporal upscaling", "Gathers detail over several frames, so a render resolution below 100% comes out close to the "
+                               "full one, with smooth edges. Vulkan only; not with MSAA.", &s.temporal_upscaling, nullptr, {}, "", 0,
+         "Off", nullptr, StartUpscaling()},
         {"Frame rate", "30 draws every second frame, for a GPU that cannot hold 60; the game keeps its full speed.", nullptr,
          &s.frame_lock, {60, 30}, " fps", s.frame_lock},
         {"Anti-aliasing (MSAA)", "Smooths edges and thin lines such as the ring ropes. About 2x the GPU time at 4x.", nullptr,
@@ -167,7 +178,7 @@ void Draw() {
             ImGui::TextWrapped("%s", it.help);
             ImGui::PopStyleColor();
             const auto norm = [](uint32_t v) { return v < 2 ? 0u : v; };
-            if (it.value && norm(*it.value) != norm(it.running))
+            if ((it.value && norm(*it.value) != norm(it.running)) || (it.flag && it.startFlag >= 0 && int(*it.flag) != it.startFlag))
                 ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.3f, 1.0f), "Applies the next time the game starts.");
             ImGui::Spacing();
             ImGui::PopID();

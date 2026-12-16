@@ -67,5 +67,9 @@ Menus sample input slowly; hold presses for about 0.4 s.
   packs are game data: they stay out of the repository.
 - Resolution (Desktop, 720p, 1080p, 1440p, 4K at 16:9: `width`/`height`) and render resolution
   (`render_percent`: 100, 75, 67, 50) apply at once.
+- Temporal upscaling (`temporal_upscaling = true`, Vulkan, applies on the next start, off with MSAA)
+  draws the 3D scene a fraction of a pixel apart each frame and gathers the frames along the motion
+  attachment at the output resolution. Check at 50% render: ropes and limbs come out smooth instead
+  of stair-stepped, with no trails behind moving fighters.
 - Frame rate 60 or 30 (`frame_lock` in settings.toml) applies at once. 30 draws and shows every second
   frame while the game keeps its full speed; `fps_cap = 30` would slow the game down instead.
