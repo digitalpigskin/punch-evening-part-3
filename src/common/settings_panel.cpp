@@ -113,7 +113,7 @@ void Draw() {
         {"Render resolution", "Of the resolution above. Lower draws fewer pixels on a GPU that cannot keep up.", nullptr,
          &s.render_percent, {100, 75, 67, 50}, "%", s.render_percent},
         {"Temporal upscaling", "Gathers detail over several frames, so a render resolution below 100% comes out close to the "
-                               "full one, with smooth edges. Vulkan only; not with MSAA.", &s.temporal_upscaling, nullptr, {}, "", 0,
+                               "full one, with smooth edges. Not with MSAA.", &s.temporal_upscaling, nullptr, {}, "", 0,
          "Off", nullptr, StartUpscaling()},
         {"Frame rate", "30 draws every second frame, for a GPU that cannot hold 60; the game keeps its full speed.", nullptr,
          &s.frame_lock, {60, 30}, " fps", s.frame_lock},
