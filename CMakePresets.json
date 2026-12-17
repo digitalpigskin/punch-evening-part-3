@@ -40,6 +40,16 @@
             }
         },
         {
+            "name": "release-static",
+            "displayName": "Release, static C++ runtime (the Windows test release)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded",
+                "CMAKE_POLICY_DEFAULT_CMP0091": "NEW"
+            }
+        },
+        {
             "name": "relwithdebinfo",
             "displayName": "RelWithDebInfo",
             "inherits": "base",
@@ -125,6 +135,10 @@
         {
             "name": "release",
             "configurePreset": "release"
+        },
+        {
+            "name": "release-static",
+            "configurePreset": "release-static"
         },
         {
             "name": "relwithdebinfo",
