@@ -70,11 +70,12 @@ if (-not (Test-Path (Join-Path $Root "sdk\xdk\5849\layout.toml"))) { Die "sdk\xd
 Say "[2/4] Game files"
 $xbe = Join-Path $Root "assets\$GameXbe"
 if (-not (Test-Path $xbe)) {
-    $iso = Get-ChildItem (Join-Path $Root "assets") -Filter *.iso -File -ErrorAction SilentlyContinue | Select-Object -First 1
+    $iso = Get-ChildItem (Join-Path $Root "assets") -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Extension -in ".iso", ".xiso" } | Select-Object -First 1
     if (-not $iso) {
         Say "  Put the game in assets\ first:"
         Say "    $Root\assets"
-        Say "  Either a disc image (.iso), or $GameXbe with the extracted game files beside it."
+        Say "  Either a disc image (.iso or .xiso), or $GameXbe with the extracted game files beside it."
         exit 1
     }
     $python = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } elseif (Get-Command py -ErrorAction SilentlyContinue) { "py" } else { $null }

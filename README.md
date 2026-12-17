@@ -47,7 +47,7 @@ the Vulkan SDK.
 git clone --recurse-submodules https://github.com/digitalpigskin/punch-evening-part-3.git
 cd punch-evening-part-3
 ./scripts/dev-setup.sh
-# put your disc image (.iso) in assets/
+# put your disc image (.iso or .xiso) in assets/
 ./build.sh
 ```
 

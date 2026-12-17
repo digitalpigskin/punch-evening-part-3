@@ -35,4 +35,4 @@ fi
 
 mkdir -p assets local
 say
-say "Done. Put your own disc image (.iso) in assets/ and run ./build.sh."
+say "Done. Put your own disc image (.iso or .xiso) in assets/ and run ./build.sh."

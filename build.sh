@@ -43,7 +43,7 @@ say "[2/4] Game files"
 if [ ! -f "$ROOT/assets/$GAME_XBE" ]; then
     ISO=""
     shopt -s nullglob
-    for candidate in "$ROOT"/assets/*.iso "$ROOT"/assets/*.ISO; do
+    for candidate in "$ROOT"/assets/*.iso "$ROOT"/assets/*.ISO "$ROOT"/assets/*.xiso "$ROOT"/assets/*.XISO; do
         ISO="$candidate"
         break
     done
@@ -52,7 +52,7 @@ if [ ! -f "$ROOT/assets/$GAME_XBE" ]; then
     if [ -z "$ISO" ]; then
         say "  Put the game in assets/ first:"
         say "    $ROOT/assets"
-        say "  Either a disc image (.iso), or $GAME_XBE with the extracted game files beside it."
+        say "  Either a disc image (.iso or .xiso), or $GAME_XBE with the extracted game files beside it."
         exit 1
     fi
 
