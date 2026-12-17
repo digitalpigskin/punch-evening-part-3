@@ -110,11 +110,14 @@ Copy-Item (Join-Path $Src "LICENSE") (Join-Path $Pkg "LICENSE.txt")
 Copy-Item (Join-Path $Src "sdk\LICENSE") (Join-Path $Pkg "LICENSE-SDK.txt")
 Copy-Item (Join-Path $Src "sdk\THIRD_PARTY.txt") (Join-Path $Pkg "THIRD_PARTY.txt")
 Copy-Item (Join-Path $Src "res\fonts\OFL.txt") (Join-Path $Pkg "licenses\Barlow-OFL.txt")
-foreach ($lic in @(@("glslang", "LICENSE.txt"), @("SPIRV-Tools", "LICENSE"))) {
-    $f = Get-ChildItem -Recurse -File -Filter $lic[1] (Join-Path $Src "out\build\release-static\_deps") -ErrorAction SilentlyContinue |
-        Where-Object { $_.DirectoryName -match [regex]::Escape($lic[0]) } | Select-Object -First 1
-    if ($f) { Copy-Item $f.FullName (Join-Path $Pkg "licenses\$($lic[0]).txt") }
-    else { Write-Host "  note: no $($lic[0]) licence found in the build tree; if the exe links it, add it to licenses\" }
+# The Windows build compiles shaders with DXC only. glslang and SPIRV-Tools would be linked in statically if
+# CMake found them (XBE_GLSLANG, XBE_SPIRV); the zip carries no licence for them, so stop rather than ship one.
+$cache = Join-Path $Src "out\build\release-static\CMakeCache.txt"
+if (-not (Test-Path $cache)) { Die "no $cache to check the shader compilers in" }
+$linked = Select-String -Path $cache -Pattern '^(XBE_GLSLANG|XBE_SPIRV):FILEPATH=(.+)$' |
+    Where-Object { $_.Matches[0].Groups[2].Value -notmatch 'NOTFOUND$' } | ForEach-Object { $_.Matches[0].Groups[1].Value }
+if ($linked) {
+    Die "the build links $($linked -join ' and ') (glslang / SPIRV-Tools): add their licences to scripts\release\licenses and copy them here first"
 }
 Set-Content -Encoding ascii (Join-Path $Pkg "assets\PUT-YOUR-DISC-IMAGE-HERE.txt") "Put your disc image (.iso or .xiso) here. See README.txt."
 Compress-Archive -Path $Pkg -DestinationPath $Zip
