@@ -10,13 +10,11 @@
 
 #include "app/app.h"
 #include "common/quit_combo.h"
-#include "common/settings_panel.h"
 
 bool g_show_fps = false;
 
 void DrawOverlay(double fps) {
     quit_combo::Draw();
-    settings_panel::Draw();
     if (!g_show_fps || fps <= 0) return;
     const app::Picture p = app::LastPicture();
     if (p.w <= 0 || p.h <= 0) return;

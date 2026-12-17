@@ -53,14 +53,23 @@ void NoteText(const uint8_t* text) {
     }
     // song credits (mixed case) and screen numbers come with every screen: they say nothing
     if (s.size() < 2 || lower || s.find_first_not_of("0123456789") == std::string::npos) return;
+    // The main menu's screen is built in one burst: its items, then its title art's words, all within about a
+    // millisecond. Coming back from a fight the title's words come after the items, so text arriving that soon
+    // after a main menu item is part of the same screen and leaves it on. Another screen comes after a press.
+    static Clock::time_point menu_text{};
+    const Clock::time_point now = Clock::now();
     if (s == "PLAY NOW") g_main_menu = true;
-    else if (!MainMenuText(s)) g_main_menu = false;
+    else if (!MainMenuText(s) && now - menu_text > std::chrono::milliseconds(20)) g_main_menu = false;
+    if (g_main_menu && MainMenuText(s)) menu_text = now;
 }
 
 void Pad(int port, input::Pad& pad) {
     if (port < 0 || port > 3) return;
     static Clock::time_point since[4] = {};
-    const bool chord = (pad.buttons & 0x20) && pad.analog[6] >= 0x80 && pad.analog[7] >= 0x80;
+    // L and R: the triggers, as on the original pad, or the bumpers (white and black), which a newer pad's
+    // L and R most often mean
+    const bool l = pad.analog[6] >= 0x80 || pad.analog[5] >= 0x80, r = pad.analog[7] >= 0x80 || pad.analog[4] >= 0x80;
+    const bool chord = (pad.buttons & 0x20) && l && r;
     if (!g_main_menu || !chord) {
         since[port] = {};
         return;

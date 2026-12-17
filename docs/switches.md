@@ -11,7 +11,7 @@ code is the reference.
 | Switch | Kind | First read | Description |
 | --- | --- | --- | --- |
 | `PE3_PAD_CMD` | setting | `src/common/pad_script.cpp:102` | the live command file, read at most every 0.1 s |
-| `PE3_PAD_SCRIPT` | setting | `src/common/pad_script.cpp:36` |  |
+| `PE3_PAD_SCRIPT` | setting | `src/common/pad_script.cpp:36` (+1 files) | scripted runs (a pad script from the first frame) go straight into the game |
 | `PE3_REFRESH` | setting | `scripts/run-headless.sh:16` |  |
 | `XBE_ALLOW_HIGH_CONTIG` | setting | `sdk/runtime/kernel/memory.cpp:393` |  |
 | `XBE_ALLOW_PTRACE` | trace | `sdk/runtime/app/main_sdl.cpp:619` | XBE_ALLOW_PTRACE=1 (diagnostic, off by default): let any process of this user attach |

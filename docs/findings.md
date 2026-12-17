@@ -85,10 +85,10 @@ halved upload time on the Radeon and cut frames over 20 ms on the RTX 3060 from 
 A float at `0x596668` holds the seconds of the fight scene. It starts at the fight's intro, rises by
 one a second while the fight is played, stands still while the pause menu is up, and stays put on
 the menus. Found by comparing memory snapshots taken every 120 presents through a scripted Play Now
-fight paused and resumed twice; two runs gave the same address and the same behaviour. The settings
-panel reads it once a UI frame: a thumbstick click opens the panel only when the clock has not
-moved for 300 ms. The pad hook can't sample it itself, because the game reads the controller
-only now and then on the pause screen.
+fight paused and resumed twice; two runs gave the same address and the same behaviour. An earlier
+in-game settings panel read it once a UI frame, to open on a thumbstick click only while the clock
+stood still; the panel has since given way to the startup menu. A pad hook can't sample it
+itself, because the game reads the controller only now and then on the pause screen.
 
 Also seen, not used: while a fight is played the word at `0x564f18` points to `0x565128`, and on the
 menus and the pause screen it points into the heap.
@@ -100,7 +100,11 @@ menus and the pause screen it points into the heap.
 the screen is built: titles, items, the button legend ("SELECT", "HELP", "BACK"), the music ticker.
 The text is not handed over again per frame, so a hook there sees screens change, not draws. The
 main menu is the only screen that sends "PLAY NOW", which makes it a main-menu marker: it is
-cleared by the next screen's text ("LOADING", "SELECT CORNER", the pause menu's items). Found by
+cleared by the next screen's text ("LOADING", "SELECT CORNER"). The fight's pause menu and its
+quit dialog send nothing here. The main menu's screen arrives in one burst within about a
+millisecond: on the first visit its items come last, but coming back from a fight (Throw in the
+Towel, then B twice) its title art's words follow the items, so text that close behind a main
+menu item doesn't clear the marker; moving the cursor sends "PLAY NOW" again. Found by
 hooking every function that reads 16-bit characters and logging the ones handed "PLAY NOW",
 "SELECT" or "HELP" on the way to the main menu; this was the only one that sees every screen's
 text. The quit combo (`src/common/quit_combo.cpp`) uses it.

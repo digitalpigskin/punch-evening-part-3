@@ -55,26 +55,25 @@ Menus sample input slowly; hold presses for about 0.4 s.
 
 ## Quitting with a controller
 
-- On the main menu, L + R + Back held, then Start held with them for half a second, ends the game
-  as closing the window does (log: "quit: L + R + Back + Start held on the main menu", then
-  "Exit (0)"). While L + R + Back are held there, Start and Back are kept from the game, so a short
+- On the main menu, L + R (the triggers, or the bumpers: White and Black) + Back held, then Start
+  held with them for half a second, ends the game as closing the window does (log: "quit: L + R +
+  Back + Start held on the main menu", then "Exit (0)"). While L + R + Back are held there, Start and Back are kept from the game, so a short
   press doesn't pick Play Now. A row under the main menu's "(A) SELECT (Y) HELP" shows the four
   buttons and EXIT. The combo does nothing and the row isn't shown on other screens, in a fight or
   paused. Pad script check: `LT+RT+BACK+START 0.30` on the main menu stays there,
   `LT+RT+BACK+START 0.80` quits.
 
-## Settings panel and texture packs
+## Startup menu and texture packs
 
-- F1, or both thumbsticks clicked together on any controller, opens the recomp's settings panel in
-  the game window. F1 works at any time. The thumbstick click opens it only on a menu or while
-  paused: while the fight clock runs (intro and fight) the click is left to the game, and the log
-  says so ("both sticks clicked while the fight clock runs").
-  show frame rate, anti-aliasing (MSAA off, 2x, 4x, 8x; applies on the next start), texture pack,
-  dump textures. D-pad moves, left/right changes a choice, A toggles, B closes; the mouse works
-  too. Each option is off by default and saved to `settings.toml` when it changes. The game gets a
-  released controller while the panel is open (it is not paused: pause with Start first), and a
-  button still held when it closes stays hidden from the game until released: closing with B on
-  fighter select stays there.
+- The startup menu opens before the game: Play, Choose Game, Settings, Graphics, Exit. It is the
+  only settings menu; the game window has none. D-pad or arrow keys move, left/right changes a
+  value, A or Enter chooses, B or Esc goes back; the mouse works too. Each change is saved to
+  `settings.toml` at once ("Saved" shows top right) and used when Play starts the game. Exit asks
+  first, then fades out. `XBE_NO_LAUNCHER=1`, `--game <path>` or a pad script (`PE3_PAD_SCRIPT`)
+  goes straight into the game.
+- Check with an SDK test pad: `XBE_TEST_PADS=1 XBE_TEST_PADS_CMD=<file>`, writing lines such as
+  `1 dpdown 0.15`, `2 a 0.15`. Home, each screen, a changed value, the exit confirm and Play into
+  the game's intro should all respond.
 - Dump textures (`texture_dump = true`) writes each colour texture the game draws, once, to
   `textures/dump/<format>_<w>x<h>_<hash>.png` beside the executable. Texture pack
   (`texture_pack = true`) draws `textures/<anything>_<hash>.png` in their place, at any size. The

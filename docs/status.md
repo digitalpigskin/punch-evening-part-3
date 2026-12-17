@@ -12,6 +12,7 @@ XDK library in the image is build 5849, so `config/game.toml` uses `xdk = 5849`.
 | XDK symbols | 172 of 240 functions, 12 of 12 data found by `xbe_symbols`; `_setjmp3`, `longjmp`, `D3DDevice_BeginPush`, `D3DDevice_EndPush` and `D3DDevice_SetPalette` named by hand (the D3D three now have 5849 signatures in the SDK). |
 | Recompile | 41,648 functions, 498 jump tables, 3 setjmp continuations. Builds on Linux. |
 | Boot | Kernel, file system (disc image), D3D device on Vulkan, DirectSound. Loading screen draws and presents. |
+| Startup menu | Before the game: Play, Choose Game (a file browser a controller can drive), Settings, Graphics, Exit. The only settings menu; the game window has none. Checked on Linux with an SDK test pad: each screen, value changes saved to `settings.toml`, the exit confirm, Play into a fight. |
 | Front end | Every main-menu mode and options screen opens and works with a controller; see Function coverage below. |
 | In game | Full fights to a decision in Play Now, ESPN Classic, Hard Hits and Career, one and two players. 60 fps, host render about 3 ms per frame (198 draws). Entrances and round ends run at 30 fps as the game asks (presentation interval 2, SDK #71). |
 | Audio | The game mixes into one 6-channel buffer; the SDK mixes all six (SDK #70), so the ring announcer, commentary and coach (centre channel) are heard. Before that only the front pair played and every voice was silent. Mixed output recorded with `XBE_DSOUND_DUMP`; heard by hand in fights. |

@@ -2,7 +2,7 @@
 #include "common/fps_overlay.h"
 #include "common/pad_script.h"
 #include "common/quit_combo.h"
-#include "common/settings_panel.h"
+#include "launcher/launcher.h"
 
 // What the runtime asks of the game. Strings must be set; hooks left out stay null.
 const app::GameInfo app::kGame = {
@@ -15,10 +15,11 @@ const app::GameInfo app::kGame = {
     .missing = L"Put your disc image (.iso) in the assets folder, or default.xbe with the extracted game files beside it.",
     .images = {{"default.xbe", "PunchEvening"}},
     .options = {{"show_fps", &g_show_fps, nullptr}},  // settings.toml, off by default (fps_overlay.cpp)
+    .launcher = launcher::Frame,
+    .launcher_wanted = launcher::Wanted,
     .ui = DrawOverlay,
     .pad = [](int port, input::Pad& pad) {
         pad_script::Apply(port, pad);
-        settings_panel::Pad(port, pad);
         quit_combo::Pad(port, pad);
     },
 };
