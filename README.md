@@ -57,11 +57,13 @@ and recompiles the image. Output goes to `out/build/<preset>/`.
 
 ## Tested on
 
-| | |
-| --- | --- |
-| CPU | AMD Ryzen 5 5600X |
-| GPU | AMD Radeon RX 6800 (Vulkan) |
-| OS | Linux (x86-64) |
+| CPU | GPU | RAM | OS | Result |
+| --- | --- | --- | --- | --- |
+| AMD Ryzen 5 5600X | AMD Radeon RX 6800 | 32 GB | Linux | Full fights in Play Now, ESPN Classic, Hard Hits and Career at 60 fps (Vulkan). |
+| Intel Core i7-6700K | NVIDIA GeForce RTX 3060 12 GB | 16 GB | Linux | Scripted fight at 60 fps (Vulkan). |
+| Steam Deck (AMD Custom APU 0405) | Integrated (RADV) | 16 GB | SteamOS 3.9 | Scripted fight at 60 fps from the Linux release package, unchanged. |
+
+Details: [docs/status.md](docs/status.md).
 
 ## Contributing
 
