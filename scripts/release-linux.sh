@@ -3,8 +3,9 @@
 #
 # Builds the committed HEAD (and the SDK commit it points to), not the working tree, in an Ubuntu 24.04
 # container (scripts/release/Dockerfile), so the program runs on any distribution with glibc 2.38 or newer
-# and holds no path from this machine. It needs only the Vulkan loader and zlib: the C++ runtime, glslang
-# and SPIRV-Tools are linked in. The archive holds no game data: no disc image, settings, saves or logs.
+# and holds no path from this machine. It needs only the Vulkan loader and zlib: the C++ runtime and
+# glslang (built by the SDK, XBE_GLSLANG_STATIC) are linked in. The archive holds no game data: no disc
+# image, settings, saves or logs.
 #
 # Needs Docker, and assets/default.xbe (./build.sh extracts it from your disc image): the recompiler
 # generates the game's code from it, as every build does.
@@ -37,7 +38,6 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e TMPDIR=/src/.tmp -v "$SRC
   mkdir -p .tmp
   cmake --preset linux-release -B out -DXBE_SHADER_BACKEND=glslang \
     "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc" \
-    "-DCMAKE_CXX_STANDARD_LIBRARIES=-lMachineIndependent -lGenericCodeGen -lOSDependent -lSPIRV-Tools-opt -lSPIRV-Tools" \
     > configure.log 2>&1 || { tail -20 configure.log; exit 1; }
   cmake --build out -j"${JOBS:-6}" > build.log 2>&1 || { grep -m5 -A3 FAILED build.log; exit 1; }'
 
@@ -45,9 +45,6 @@ echo "[4/4] package"
 mkdir -p "$PKG/assets" "$PKG/licenses"
 cp "$SRC/out/PunchEvening" "$PKG/"
 strip --strip-unneeded "$PKG/PunchEvening"
-docker run --rm -u "$(id -u):$(id -g)" -v "$PKG:/pkg" "$IMAGE" sh -c '
-  cp /usr/share/doc/glslang-dev/copyright /pkg/licenses/glslang.txt
-  cp /usr/share/doc/spirv-tools/copyright /pkg/licenses/SPIRV-Tools.txt'
 cat > "$PKG/punch-evening" <<'SH'
 #!/bin/sh
 # Starts the game. Put your disc image in the assets folder first (see README.txt).

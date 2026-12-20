@@ -43,7 +43,7 @@ Problems
 Licenses
 - LICENSE: this project's code (GNU GPL v3). LICENSE-SDK: the recompilation SDK (MIT).
 - THIRD_PARTY.txt and licenses/: the libraries built into the program (SDL, Dear ImGui, toml++,
-  stb, glslang, SPIRV-Tools) and the Barlow fonts (SIL Open Font License 1.1).
+  stb, glslang) and the Barlow fonts (SIL Open Font License 1.1).
 
 This is an unofficial, non-commercial fan project, not affiliated with or endorsed by the game's
 publisher or developer.
