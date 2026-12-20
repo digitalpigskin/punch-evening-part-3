@@ -60,7 +60,7 @@ The game mixes its own audio into one looping 6-channel PCM buffer (mix bins 0-5
 announcer, commentary and coach are on channel 2, the centre; music is on the front pair. The SDK's
 mixer used to read only channels 0 and 1 of a voice, so every voice was silent while the music
 played. A per-channel level trace showed the centre carrying -14 to -20 dB of speech, starting just
-after each read of `comdat.big`, `radat.big` or `trndat.big`. SDK #70 mixes every channel, each pair
+after each read of `comdat.big`, `radat.big` or `trndat.big`. The SDK mixes every channel, each pair
 on its own run of mix bins, folded to stereo.
 
 ## Entrances run at presentation interval 2
@@ -68,7 +68,7 @@ on its own run of mix bins, folded to stereo.
 For the pre-fight entrances and the end of each round the game stores
 `D3DRS_PRESENTATIONINTERVAL = 2` in the library's render-state table (inline, as a deferred state),
 so the console shows them at 30 fps. The SDK used to pace every swap at 60, which played them at
-double speed (the entrances took 28 s instead of 56 s). SDK #71 reads the interval at each swap and
+double speed (the entrances took 28 s instead of 56 s). The SDK reads the interval at each swap and
 holds the frame for that many vblanks; the log notes each change
 (`d3d: presentation interval N at present P`).
 
@@ -77,7 +77,7 @@ holds the frame for that many vblanks; the log notes each change
 In a fight the game rewrites four swizzled A8R8G8B8 textures (two 512x256, two 256x512, 512 KB
 each) in about two frames of three, locking each one before it writes. A full hash at each upload
 showed that every re-upload is a real change, so they cannot be skipped. Converting them texel by
-texel was most of the upload cost; SDK #78 copies 32-bit texels whole (byte-identical output), which
+texel was most of the upload cost; the SDK copies 32-bit texels whole (byte-identical output), which
 halved upload time on the Radeon and cut frames over 20 ms on the RTX 3060 from 72 to 17 in 35 s.
 
 ## The fight clock
