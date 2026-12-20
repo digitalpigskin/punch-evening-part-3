@@ -106,7 +106,7 @@ code is the reference.
 | `XBE_TRACE_VSCKEY` | trace | `sdk/runtime/xdk/d3d8.cpp:491` | Field-shader key constants: the field vertex program reads c96-c98 (world), c173 and c187-c190 (lights). Trace the stores to these registers so the field's t... |
 | `XBE_TRACE_VSC_FROM` | trace | `sdk/runtime/xdk/d3d8.cpp:471` |  |
 | `XBE_UV_TEXEL_SCALE` | setting | `sdk/runtime/gpu/vulkan.cpp:2228` |  |
-| `XBE_VIS_ASYNC` | setting | `sdk/runtime/gpu/d3d12.cpp:1229` (+1 files) | XBE_VIS_ASYNC=0: visibility reports wait for the GPU, as before #160 |
+| `XBE_VIS_ASYNC` | setting | `sdk/runtime/gpu/d3d12.cpp:1229` (+1 files) | XBE_VIS_ASYNC=0: visibility reports wait for the GPU, as before college-football-2004#8 |
 | `XBE_VIS_DROP` | setting | `sdk/runtime/xdk/d3d8.cpp:1861` | XBE_VIS_DROP=1 (diagnostic) drops the visibility methods entirely, |
 | `XBE_VIS_LEGACY` | setting | `sdk/runtime/gpu/vulkan.cpp:1072` | XBE_VIS_LEGACY=1 (diagnostic) leaves every report pending, the pre-fix |
 | `XBE_VK_CAPTURE_EVERY` | capture | `sdk/runtime/gpu/d3d12.cpp:4975` (+1 files) |  |
@@ -123,7 +123,7 @@ code is the reference.
 | `XBE_VK_GATE_CAPTURE` | capture | `sdk/runtime/gpu/vulkan.cpp:4198` | XBE_VK_GATE_CAPTURE: arm the next gate flash capture after a completed one. |
 | `XBE_VK_GATE_DELAY` | setting | `sdk/runtime/gpu/vulkan.cpp:3333` |  |
 | `XBE_VK_MOTION` | setting | `sdk/runtime/gpu/d3d12.cpp:518` (+1 files) |  |
-| `XBE_VK_REVERSED_Z` | setting | `sdk/runtime/gpu/d3d12.cpp:335` (+1 files) | XBE_VK_REVERSED_Z=0: normal depth; Vulkan only, reversed by default (#81) |
+| `XBE_VK_REVERSED_Z` | setting | `sdk/runtime/gpu/d3d12.cpp:335` (+1 files) | XBE_VK_REVERSED_Z=0: normal depth; Vulkan only, reversed by default |
 | `XBE_VK_SHOT_TARGETS` | capture | `sdk/runtime/gpu/vulkan.cpp:4187` | XBE_VK_SHOT_TARGETS=1: also save every offscreen color target drawn this |
 | `XBE_VK_STEP_DETAIL_DRAWS` | capture | `sdk/runtime/gpu/vulkan.cpp:2951` | Optional deeper diagnostics for individual zero-based draw prefixes. The ordinary step log only samples four vertices and omits shader source. |
 | `XBE_VK_STEP_DRAWS` | capture | `sdk/runtime/gpu/vulkan.cpp:2814` | Optional draw-prefix captures for a single present. The numbers in the comma-separated list are zero-based Draw calls, captured before the call. |
