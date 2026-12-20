@@ -132,6 +132,7 @@ bool Wanted() {
 void Frame(app::Launcher& l) { menu::Frame(l, Description()); }
 
 void GameWindow(void*) { menu::PauseSetup(Description()); }
+void Prepare(app::Prepare& p) { menu::PrepareFrame(p, Description()); }
 bool PausePanel() { return menu::PausePanel(Description()); }
 
 }  // namespace launcher
