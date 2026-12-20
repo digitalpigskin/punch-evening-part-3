@@ -21,6 +21,7 @@ const app::GameInfo app::kGame = {
                 {"hardware_checked", &g_hardware_checked, nullptr}},
     .launcher = launcher::Frame,
     .launcher_wanted = launcher::Wanted,
+    .window = launcher::GameWindow,
     .ui = DrawOverlay,
     .pad = [](int port, input::Pad& pad) {
         pad_script::Apply(port, pad);

@@ -55,6 +55,9 @@ Menus sample input slowly; hold presses for about 0.4 s.
 
 ## Quitting with a controller
 
+- Anywhere in the game, both stick clicks held for half a second (or F1) open the in-game menu; its Quit to
+  desktop asks first, then logs "game: quit to desktop from the in-game panel" and "Exit (0)". Test pad
+  check (`XBE_TEST_PADS_CMD`): `leftstick+rightstick` for 0.9 s logs "app: paused"; B logs "app: resumed".
 - On the main menu, L + R (the triggers, or the bumpers: White and Black) + Back held, then Start
   held with them for half a second, ends the game as closing the window does (log: "quit: L + R +
   Back + Start held on the main menu", then "Exit (0)"). While L + R + Back are held there, Start and Back are kept from the game, so a short
@@ -73,7 +76,7 @@ Menus sample input slowly; hold presses for about 0.4 s.
   the window's close button, ask first, then fade out. `XBE_NO_LAUNCHER=1`, `--game <path>` or a
   pad script (`PE3_PAD_SCRIPT`) goes straight into the game.
 - On the first start the menu offers recommended settings for the machine (Use these / Choose
-  myself); Graphics > Detect again offers them later. The answer is kept as `hardware_checked` in
+  myself); Graphics > Recommended settings offers them later. The answer is kept as `hardware_checked` in
   `settings.toml`: delete that line to see the offer again. The values are starting guesses, not
   yet measured in this game (`MakeRules` in `src/launcher/launcher.cpp`).
 - Check with an SDK test pad: `XBE_TEST_PADS=1 XBE_TEST_PADS_CMD=<file>`, writing lines such as

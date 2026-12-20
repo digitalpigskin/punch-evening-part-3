@@ -54,7 +54,7 @@ void DrawBackdrop() {
 // the title lockup on Home and the first start: the name in two lines; under it PART, a short red rope and a brass 3.
 // Returns its bottom edge, so Home's menu starts below it.
 float DrawLockup(float x, float y, const char* eyebrow) {
-    Eyebrow(x, y, eyebrow);
+    if (eyebrow && *eyebrow) Eyebrow(x, y, eyebrow);  // Home passes none
     const float px = 60, line = px * 0.9f, ny = y + 20;
     Text(fonts.heavy, px, x, ny, kInk, "PUNCH");
     Text(fonts.heavy, px, x, ny + line, kInk, "EVENING");
@@ -68,7 +68,7 @@ float DrawLockup(float x, float y, const char* eyebrow) {
 
 // ---- recommended settings: the rules ----
 // Starting guesses: the values are College Football 2004's measured table (the same renderer, a game of the same
-// era), not yet measured in this game, and each row's basis says so on the offer screen.
+// era), not yet measured in this game, so each row's line calls them a first suggestion.
 
 Rule Row(Rule::Machine m, uint64_t min_gpu_mib, uint32_t max_display_h, app::DisplayMode display, uint32_t msaa,
          uint32_t aniso, const char* basis) {
@@ -83,14 +83,14 @@ Rules MakeRules() {
     constexpr app::DisplayMode kBorderless = app::DisplayMode::Borderless;
     Rules r;
     r.rows = {Row(M::SteamDeck, 0, 0, app::DisplayMode::Fullscreen, 2, 4,
-                  "A starting guess for the Steam Deck: not yet measured there."),
+                  "A first suggestion for the Steam Deck. You can change any of these later in Graphics."),
               Row(M::Discrete, 6 * 1024, 1440, kBorderless, 8, 16,
-                  "A starting guess for this card at up to 1440p: not yet measured in this game."),
+                  "A first suggestion for this card at your screen size. You can change any of these later in Graphics."),
               Row(M::Discrete, 6 * 1024, 0, kBorderless, 4, 16,
-                  "A starting guess for this card above 1440p: not yet measured in this game."),
-              Row(M::Discrete, 0, 0, kBorderless, 4, 8, "A starting guess for this card: not yet measured in this game."),
+                  "A first suggestion for this card on a large screen. You can change any of these later in Graphics."),
+              Row(M::Discrete, 0, 0, kBorderless, 4, 8, "A first suggestion for this card. You can change any of these later in Graphics."),
               Row(M::Integrated, 0, 0, kBorderless, 2, 4,
-                  "A starting guess for these graphics: not yet measured in this game.")};
+                  "A first suggestion for these graphics. You can change any of these later in Graphics.")};
     r.no_match = "The graphics card couldn't be read, so the game's own look.";
     r.low_ram_mib = 8 * 1024, r.low_ram_max_msaa = 2;
     return r;
@@ -114,7 +114,7 @@ const menu::Game& Description() {
         m.other_release = "This build was made from the USA release, and another will most likely crash.";
         m.game_item = "Choose Game";
         m.play_extra = [] {
-            return std::vector<Line>{{""}, {"To quit from the game: hold L + R + Back + Start on its main menu."}};
+            return std::vector<Line>{{""}, {"In the game, F1 or both thumbsticks pressed in for half a second open the menu."}};
         };
         return m;
     }();
@@ -130,5 +130,8 @@ bool Wanted() {
 }
 
 void Frame(app::Launcher& l) { menu::Frame(l, Description()); }
+
+void GameWindow(void*) { menu::PauseSetup(Description()); }
+bool PausePanel() { return menu::PausePanel(Description()); }
 
 }  // namespace launcher

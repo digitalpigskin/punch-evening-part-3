@@ -10,10 +10,12 @@
 
 #include "app/app.h"
 #include "common/quit_combo.h"
+#include "launcher/launcher.h"
 
 bool g_show_fps = false;
 
 void DrawOverlay(double fps) {
+    if (launcher::PausePanel()) return;  // the in-game panel, over the paused game
     quit_combo::Draw();
     if (!g_show_fps || fps <= 0) return;
     const app::Picture p = app::LastPicture();
