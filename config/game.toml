@@ -1,6 +1,7 @@
 # Recompiler input for default.xbe, written by xbe_symbols
 
 [xbe]
+sha1 = "347d3fbfbedcc4ecc25608c82add05b48037b0ef"
 path = "assets/default.xbe"
 title = 0x45410086
 entry = 0x2D8865

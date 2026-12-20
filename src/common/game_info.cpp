@@ -27,4 +27,5 @@ const app::GameInfo app::kGame = {
         pad_script::Apply(port, pad);
         quit_combo::Pad(port, pad);
     },
+    .prepare = launcher::Prepare,
 };
