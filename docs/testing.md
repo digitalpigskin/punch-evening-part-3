@@ -66,11 +66,16 @@ Menus sample input slowly; hold presses for about 0.4 s.
 ## Startup menu and texture packs
 
 - The startup menu opens before the game: Play, Choose Game, Settings, Graphics, Exit. It is the
-  only settings menu; the game window has none. D-pad or arrow keys move, left/right changes a
+  only settings menu; the game window has none. It is the SDK's menu (`sdk/runtime/menu`) in the
+  Ringside theme (`src/launcher/launcher.cpp`). D-pad or arrow keys move, left/right changes a
   value, A or Enter chooses, B or Esc goes back; the mouse works too. Each change is saved to
-  `settings.toml` at once ("Saved" shows top right) and used when Play starts the game. Exit asks
-  first, then fades out. `XBE_NO_LAUNCHER=1`, `--game <path>` or a pad script (`PE3_PAD_SCRIPT`)
-  goes straight into the game.
+  `settings.toml` at once ("Saved" shows top right) and used when Play starts the game. Exit, and
+  the window's close button, ask first, then fade out. `XBE_NO_LAUNCHER=1`, `--game <path>` or a
+  pad script (`PE3_PAD_SCRIPT`) goes straight into the game.
+- On the first start the menu offers recommended settings for the machine (Use these / Choose
+  myself); Graphics > Detect again offers them later. The answer is kept as `hardware_checked` in
+  `settings.toml`: delete that line to see the offer again. The values are starting guesses, not
+  yet measured in this game (`MakeRules` in `src/launcher/launcher.cpp`).
 - Check with an SDK test pad: `XBE_TEST_PADS=1 XBE_TEST_PADS_CMD=<file>`, writing lines such as
   `1 dpdown 0.15`, `2 a 0.15`. Home, each screen, a changed value, the exit confirm and Play into
   the game's intro should all respond.

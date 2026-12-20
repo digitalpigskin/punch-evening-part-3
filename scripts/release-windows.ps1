@@ -109,7 +109,7 @@ if ($unlicensed) { Write-Host "  note: add the licences of $($unlicensed -join '
 Copy-Item (Join-Path $Src "LICENSE") (Join-Path $Pkg "LICENSE.txt")
 Copy-Item (Join-Path $Src "sdk\LICENSE") (Join-Path $Pkg "LICENSE-SDK.txt")
 Copy-Item (Join-Path $Src "sdk\THIRD_PARTY.txt") (Join-Path $Pkg "THIRD_PARTY.txt")
-Copy-Item (Join-Path $Src "res\fonts\OFL.txt") (Join-Path $Pkg "licenses\Barlow-OFL.txt")
+Copy-Item (Join-Path $Src "sdk\res\fonts\OFL.txt") (Join-Path $Pkg "licenses\Barlow-OFL.txt")
 # The Windows build compiles shaders with DXC only. glslang and SPIRV-Tools would be linked in statically if
 # CMake found them (XBE_GLSLANG, XBE_SPIRV); the zip carries no licence for them, so stop rather than ship one.
 $cache = Join-Path $Src "out\build\release-static\CMakeCache.txt"

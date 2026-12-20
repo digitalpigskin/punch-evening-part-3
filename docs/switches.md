@@ -18,7 +18,7 @@ code is the reference.
 | `XBE_CAPTURE_DIR` | capture | `sdk/runtime/core/diag.h:21` |  |
 | `XBE_CAPTURE_PROBE` | capture | `sdk/runtime/core/diag.h:34` |  |
 | `XBE_CS_SPIN` | setting | `sdk/runtime/kernel/xboxkrnl.cpp:164` |  |
-| `XBE_D3D12_TRACE_GPU_TIME` | trace | `sdk/runtime/gpu/d3d12.cpp:4367` | XBE_D3D12_TRACE_GPU_TIME=1 (with XBE_VK_TRACE_PACING=1): GPU ms per present on the pacing line |
+| `XBE_D3D12_TRACE_GPU_TIME` | trace | `sdk/runtime/gpu/d3d12.cpp:4389` | XBE_D3D12_TRACE_GPU_TIME=1 (with XBE_VK_TRACE_PACING=1): GPU ms per present on the pacing line |
 | `XBE_DEBUG_VS` | debug | `sdk/runtime/xdk/d3d8.cpp:1418` |  |
 | `XBE_DSOUND_DUMP` | dump | `sdk/runtime/xdk/dsound.cpp:308` |  |
 | `XBE_DSOUND_DUMP_VOICES` | dump | `sdk/runtime/xdk/dsound.cpp:340` | Diagnostic: XBE_DSOUND_DUMP_VOICES=dir writes each voice's first channel before its levels, raw |
@@ -42,23 +42,23 @@ code is the reference.
 | `XBE_FONT_WORLD` | setting | `sdk/runtime/xdk/d3d8.cpp:1938` |  |
 | `XBE_FONT_Z0` | setting | `sdk/runtime/gpu/vulkan.cpp:3066` |  |
 | `XBE_FONT_ZALWAYS` | setting | `sdk/runtime/gpu/vulkan.cpp:2870` |  |
-| `XBE_FULL_WIDTH` | setting | `sdk/runtime/gpu/d3d12.cpp:1454` (+1 files) | ---- targets ---- Hor+ ultrawide widening: at app::HostAspect() (wider than 16:9, ultrawide on) the frame target is built wider than the guest's buffer by th... |
-| `XBE_HEADLESS` | setting | `sdk/runtime/app/launcher_sdl.cpp:139` (+2 files) | a headless run (XBE_HEADLESS, or the older NCAA_HEADLESS) never shows the launcher |
-| `XBE_LAUNCHER_KEYS` | setting | `sdk/runtime/app/launcher_sdl.cpp:51` | e.g. down,a,pad_b |
-| `XBE_LAUNCHER_PICK` | setting | `sdk/runtime/app/launcher_sdl.cpp:113` | e.g. /games/disc.iso\|/tmp/roster.csv |
-| `XBE_LAUNCHER_SHOT` | capture | `sdk/runtime/app/launcher_sdl.cpp:98` | a folder for the BMPs |
-| `XBE_MSAA_AB` | setting | `sdk/runtime/gpu/d3d12.cpp:1677` (+1 files) | A/B (diagnostic): single-sampled on even blocks of n presents; a block's first frames may show the other mode's leftovers where the title draws over last fra... |
+| `XBE_FULL_WIDTH` | setting | `sdk/runtime/gpu/d3d12.cpp:1456` (+1 files) | ---- targets ---- Hor+ ultrawide widening: at app::HostAspect() (wider than 16:9, ultrawide on) the frame target is built wider than the guest's buffer by th... |
+| `XBE_HEADLESS` | setting | `sdk/runtime/app/launcher_sdl.cpp:163` (+2 files) | a headless run (XBE_HEADLESS, or the older NCAA_HEADLESS) never shows the launcher |
+| `XBE_LAUNCHER_KEYS` | setting | `sdk/runtime/app/launcher_sdl.cpp:52` | e.g. down,a,pad_b |
+| `XBE_LAUNCHER_PICK` | setting | `sdk/runtime/app/launcher_sdl.cpp:137` | e.g. /games/disc.iso\|/tmp/roster.csv |
+| `XBE_LAUNCHER_SHOT` | capture | `sdk/runtime/app/launcher_sdl.cpp:122` | a folder for the BMPs |
+| `XBE_MSAA_AB` | setting | `sdk/runtime/gpu/d3d12.cpp:1679` (+1 files) | A/B (diagnostic): single-sampled on even blocks of n presents; a block's first frames may show the other mode's leftovers where the title draws over last fra... |
 | `XBE_MUTE` | setting | `sdk/runtime/audio/sdl_audio.cpp:198` |  |
 | `XBE_NO_CALLBACK_ABI` | disable | `sdk/runtime/cpu/dispatch.cpp:96` |  |
 | `XBE_NO_CS_SPIN` | disable | `sdk/runtime/kernel/xboxkrnl.cpp:163` |  |
 | `XBE_NO_DEPTH_3D` | disable | `sdk/runtime/xdk/d3d8.cpp:1692` |  |
-| `XBE_NO_LAUNCHER` | disable | `sdk/runtime/app/launcher_sdl.cpp:137` | XBE_NO_LAUNCHER=1: straight into the game, as with --game |
+| `XBE_NO_LAUNCHER` | disable | `sdk/runtime/app/launcher_sdl.cpp:161` | XBE_NO_LAUNCHER=1: straight into the game, as with --game |
 | `XBE_NO_QUAD` | disable | `sdk/runtime/gpu/vulkan.cpp:2428` |  |
 | `XBE_NO_STATE_DIRTY` | disable | `sdk/runtime/gpu/render_thread.cpp:551` |  |
 | `XBE_NO_SURFACE_CACHE` | disable | `sdk/runtime/gpu/vulkan.cpp:2030` |  |
 | `XBE_NO_TARGETED_WAKE` | disable | `sdk/runtime/kernel/objects.cpp:55` |  |
 | `XBE_NO_UI_ZWRITE` | disable | `sdk/runtime/xdk/d3d8.cpp:2122` |  |
-| `XBE_NO_UVRECT` | disable | `sdk/runtime/gpu/d3d12.cpp:3184` (+1 files) | XBE_NO_UVRECT=1: leave every stage unclamped, for bisecting a seam against the stock sampling |
+| `XBE_NO_UVRECT` | disable | `sdk/runtime/gpu/d3d12.cpp:3186` (+1 files) | XBE_NO_UVRECT=1: leave every stage unclamped, for bisecting a seam against the stock sampling |
 | `XBE_PERF` | perf | `sdk/runtime/core/diag.h:11` | XBE_PERF set: perf log lines once a second and the read-backs named |
 | `XBE_PRESERVE_ABI` | setting | `sdk/runtime/cpu/dispatch.cpp:91` |  |
 | `XBE_PROBE_AT` | setting | `sdk/runtime/gpu/vulkan.cpp:2778` |  |
@@ -100,17 +100,17 @@ code is the reference.
 | `XBE_TRACE_UI_PANELS_FROM` | trace | `sdk/runtime/xdk/d3d8.cpp:1931` |  |
 | `XBE_TRACE_UI_QUADS` | trace | `sdk/runtime/xdk/d3d8.cpp:2077` |  |
 | `XBE_TRACE_UI_VERTS` | trace | `sdk/runtime/xdk/d3d8.cpp:2089` |  |
-| `XBE_TRACE_VISIBILITY` | trace | `sdk/runtime/gpu/d3d12.cpp:4567` (+2 files) |  |
+| `XBE_TRACE_VISIBILITY` | trace | `sdk/runtime/gpu/d3d12.cpp:4589` (+2 files) |  |
 | `XBE_TRACE_VIS_LAYOUT` | trace | `sdk/runtime/xdk/d3d8.cpp:1863` |  |
 | `XBE_TRACE_VSC78` | trace | `sdk/runtime/xdk/d3d8.cpp:468` | This is the API/inline-push boundary; a present number is a correlation aid, not an asynchronous renderer draw ID. |
 | `XBE_TRACE_VSCKEY` | trace | `sdk/runtime/xdk/d3d8.cpp:490` | Field-shader key constants: the field vertex program reads c96-c98 (world), c173 and c187-c190 (lights). Trace the stores to these registers so the field's t... |
 | `XBE_TRACE_VSC_FROM` | trace | `sdk/runtime/xdk/d3d8.cpp:470` |  |
 | `XBE_UV_TEXEL_SCALE` | setting | `sdk/runtime/gpu/vulkan.cpp:2228` |  |
-| `XBE_VIS_ASYNC` | setting | `sdk/runtime/gpu/d3d12.cpp:1227` (+1 files) | XBE_VIS_ASYNC=0: visibility reports wait for the GPU, as before #160 |
+| `XBE_VIS_ASYNC` | setting | `sdk/runtime/gpu/d3d12.cpp:1229` (+1 files) | XBE_VIS_ASYNC=0: visibility reports wait for the GPU, as before #160 |
 | `XBE_VIS_DROP` | setting | `sdk/runtime/xdk/d3d8.cpp:1847` | XBE_VIS_DROP=1 (diagnostic) drops the visibility methods entirely, |
 | `XBE_VIS_LEGACY` | setting | `sdk/runtime/gpu/vulkan.cpp:1072` | XBE_VIS_LEGACY=1 (diagnostic) leaves every report pending, the pre-fix |
-| `XBE_VK_CAPTURE_EVERY` | capture | `sdk/runtime/gpu/d3d12.cpp:4952` (+1 files) |  |
-| `XBE_VK_CAPTURE_FROM` | capture | `sdk/runtime/gpu/d3d12.cpp:4953` (+1 files) | XBE_VK_CAPTURE_FROM also gates XBE_VK_DEBUG_DRAW, so a late scene can be logged at full speed until then. |
+| `XBE_VK_CAPTURE_EVERY` | capture | `sdk/runtime/gpu/d3d12.cpp:4974` (+1 files) |  |
+| `XBE_VK_CAPTURE_FROM` | capture | `sdk/runtime/gpu/d3d12.cpp:4975` (+1 files) | XBE_VK_CAPTURE_FROM also gates XBE_VK_DEBUG_DRAW, so a late scene can be logged at full speed until then. |
 | `XBE_VK_DEBUG` | debug | `sdk/runtime/gpu/vulkan.cpp:88` | ---- XBE_VK_DEBUG: validation layer + debug-utils messenger (mirrors XBE_D3D12_DEBUG) ---- |
 | `XBE_VK_DEBUG_DRAW` | debug | `sdk/runtime/gpu/vulkan.cpp:3338` |  |
 | `XBE_VK_DEBUG_MOTION` | debug | `sdk/runtime/gpu/d3d12.cpp:512` (+1 files) |  |
@@ -136,7 +136,7 @@ code is the reference.
 | `XBE_VK_TRACE_GPU_TIME` | trace | `sdk/runtime/gpu/vulkan.cpp:1252` | Diagnostic: XBE_VK_TRACE_GPU_TIME=1 (with XBE_VK_TRACE_PACING=1) times every submitted |
 | `XBE_VK_TRACE_MIN_PRESENT` | trace | `sdk/runtime/gpu/vulkan.cpp:3348` | Diagnostic: log every draw with at least N vertices (large meshes; field, stands) to test per-frame submission. Log-only, off by default. |
 | `XBE_VK_TRACE_MOTION` | trace | `sdk/runtime/gpu/vulkan.cpp:3420` | XBE_VK_TRACE_MOTION=1: per frame, how many vertex program draws found last frame's, and how far their first |
-| `XBE_VK_TRACE_PACING` | trace | `sdk/runtime/gpu/d3d12.cpp:4430` (+2 files) | XBE_VK_TRACE_PACING=1, as the Vulkan renderer writes it (the name is kept so tools/run_check.py and docs/testing.md read either renderer's log): about once a... |
+| `XBE_VK_TRACE_PACING` | trace | `sdk/runtime/gpu/d3d12.cpp:4452` (+2 files) | XBE_VK_TRACE_PACING=1, as the Vulkan renderer writes it (the name is kept so tools/run_check.py and docs/testing.md read either renderer's log): about once a... |
 | `XBE_VK_TRACE_PSO_STRIDES` | trace | `sdk/runtime/gpu/vulkan.cpp:2874` |  |
 | `XBE_VK_ZBIAS_INDEXED` | setting | `sdk/runtime/gpu/vulkan.cpp:2472` | XBE_VK_ZBIAS_INDEXED=<index count>:<steps>[,...]: push a triangle draw with exactly that many indices back by <steps> depth steps (the units of k.zbias) when... |
 | `XBE_VK_ZLESS_AS_LEQUAL` | setting | `sdk/runtime/gpu/vulkan.cpp:2457` | XBE_VK_ZLESS_AS_LEQUAL=1 (experiment): ties pass, to test coplanar z-fighting. |

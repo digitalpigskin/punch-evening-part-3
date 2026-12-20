@@ -59,7 +59,7 @@ sed "s/@VERSION@/$VERSION/" "$ROOT/scripts/release/README.txt" > "$PKG/README.tx
 cp "$SRC/LICENSE" "$PKG/LICENSE"
 cp "$SRC/sdk/LICENSE" "$PKG/LICENSE-SDK"
 cp "$SRC/sdk/THIRD_PARTY.txt" "$PKG/THIRD_PARTY.txt"
-cp "$SRC/res/fonts/OFL.txt" "$PKG/licenses/Barlow-OFL.txt"
+cp "$SRC/sdk/res/fonts/OFL.txt" "$PKG/licenses/Barlow-OFL.txt"
 echo "Put your disc image (.iso or .xiso) here. See README.txt." > "$PKG/assets/PUT-YOUR-DISC-IMAGE-HERE.txt"
 tar -C "$OUT" --owner=0 --group=0 --numeric-owner -czf "$OUT/$NAME.tar.gz" "$NAME"
 rm -rf "$PKG"
