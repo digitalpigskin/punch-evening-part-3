@@ -62,6 +62,7 @@ and recompiles the image. Output goes to `out/build/<preset>/`.
 | AMD Ryzen 5 5600X | AMD Radeon RX 6800 | 32 GB | Linux | Full fights in Play Now, ESPN Classic, Hard Hits and Career at 60 fps (Vulkan). |
 | Intel Core i7-6700K | NVIDIA GeForce RTX 3060 12 GB | 16 GB | Linux | Scripted fight at 60 fps (Vulkan). |
 | Steam Deck (AMD Custom APU 0405) | Integrated (RADV) | 16 GB | SteamOS 3.9 | Scripted fight at 60 fps from the Linux release package, unchanged. |
+| AMD Ryzen 3 PRO 2200G | AMD Radeon Vega 8 (integrated) | 8 GB | Windows 11 | Scripted fight at 60 fps on Vulkan and Direct3D 12; the startup and in-game menus. |
 
 Details: [docs/status.md](docs/status.md).
 
