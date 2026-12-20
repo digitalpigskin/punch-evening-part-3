@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # punch-evening-part-3 - native Linux build.
 #
 # Finds the disc image in assets/, extracts default.xbe when needed, writes
