@@ -23,8 +23,48 @@ env:
   LLVM_VERSION: 22.1.8
 
 jobs:
+  toolchain-linux:
+    name: toolchain (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      # the player's compiler: LLVM's own clang; lld built here without libxml2 and with libstdc++ linked in,
+      # since LLVM's lld needs a libxml2 that not every distribution has
+      - name: Cache the toolchain
+        id: toolchain
+        uses: actions/cache@v4
+        with:
+          path: toolchain-linux
+          lookup-only: true
+          key: toolchain-linux-${{ env.LLVM_VERSION }}-ubuntu-24.04
+      - name: Build the toolchain
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          base=https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VERSION
+          curl -sSfL -o llvm.tar.xz $base/LLVM-$LLVM_VERSION-Linux-X64.tar.xz
+          tar -xJf llvm.tar.xz LLVM-$LLVM_VERSION-Linux-X64/bin/clang-${LLVM_VERSION%%.*}
+          curl -sSfL -o src.tar.xz $base/llvm-project-$LLVM_VERSION.src.tar.xz
+          tar -xJf src.tar.xz llvm-project-$LLVM_VERSION.src/{llvm,lld,cmake,third-party,libunwind/include}
+          sudo apt-get update && sudo apt-get install -y clang lld cmake ninja-build
+          cmake -S llvm-project-$LLVM_VERSION.src/llvm -B lld-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLLVM_USE_LINKER=lld \
+            -DLLVM_ENABLE_PROJECTS=lld -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_ZLIB=OFF \
+            -DLLVM_ENABLE_ZSTD=OFF -DLLVM_ENABLE_TERMINFO=OFF -DLLVM_ENABLE_LIBEDIT=OFF -DLLVM_INCLUDE_TESTS=OFF \
+            -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_APPEND_VC_REV=OFF \
+            "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc"
+          ninja -C lld-build lld
+          mkdir -p toolchain-linux
+          cp LLVM-$LLVM_VERSION-Linux-X64/bin/clang-${LLVM_VERSION%%.*} toolchain-linux/clang
+          cp lld-build/bin/lld toolchain-linux/ld.lld
+          cp llvm-project-$LLVM_VERSION.src/llvm/LICENSE.TXT toolchain-linux/
+          strip toolchain-linux/ld.lld
+          rm -rf llvm.tar.xz src.tar.xz LLVM-$LLVM_VERSION-Linux-X64 llvm-project-$LLVM_VERSION.src lld-build
+
+
   linux:
     name: package (Linux)
+    needs: toolchain-linux
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -45,39 +85,15 @@ jobs:
       - name: Vulkan headers
         run: scripts/dev-setup.sh
 
-      # the player's compiler: LLVM's own clang; lld built here without libxml2 and with libstdc++ linked in,
-      # since LLVM's lld needs a libxml2 that not every distribution has
-      - name: Cache the toolchain
-        id: toolchain
-        uses: actions/cache@v4
+      - name: The toolchain
+        uses: actions/cache/restore@v4
         with:
           path: toolchain-linux
           key: toolchain-linux-${{ env.LLVM_VERSION }}-ubuntu-24.04
-      - name: Build the toolchain
-        if: steps.toolchain.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          base=https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VERSION
-          curl -sSfL -o llvm.tar.xz $base/LLVM-$LLVM_VERSION-Linux-X64.tar.xz
-          tar -xJf llvm.tar.xz LLVM-$LLVM_VERSION-Linux-X64/bin/clang-${LLVM_VERSION%%.*}
-          curl -sSfL -o src.tar.xz $base/llvm-project-$LLVM_VERSION.src.tar.xz
-          tar -xJf src.tar.xz llvm-project-$LLVM_VERSION.src/{llvm,lld,cmake,third-party,libunwind/include}
-          cmake -S llvm-project-$LLVM_VERSION.src/llvm -B lld-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLLVM_USE_LINKER=lld \
-            -DLLVM_ENABLE_PROJECTS=lld -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_ZLIB=OFF \
-            -DLLVM_ENABLE_ZSTD=OFF -DLLVM_ENABLE_TERMINFO=OFF -DLLVM_ENABLE_LIBEDIT=OFF -DLLVM_INCLUDE_TESTS=OFF \
-            -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_APPEND_VC_REV=OFF \
-            "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc"
-          ninja -C lld-build lld
-          mkdir -p toolchain-linux
-          cp LLVM-$LLVM_VERSION-Linux-X64/bin/clang-${LLVM_VERSION%%.*} toolchain-linux/clang
-          cp lld-build/bin/lld toolchain-linux/ld.lld
-          cp llvm-project-$LLVM_VERSION.src/llvm/LICENSE.TXT toolchain-linux/
-          strip toolchain-linux/ld.lld
-          rm -rf llvm.tar.xz src.tar.xz LLVM-$LLVM_VERSION-Linux-X64 llvm-project-$LLVM_VERSION.src lld-build
+          fail-on-cache-miss: true
 
       - name: Configure
-        run: cmake --preset linux-dist -DVulkan_INCLUDE_DIR=$PWD/vendor/vulkan-headers/include
+        run: cmake --preset linux-dist
       - name: Build
         run: cmake --build --preset linux-dist
       - name: Check the executable
@@ -147,9 +163,12 @@ jobs:
           set -euo pipefail
           name=clang+llvm-$LLVM_VERSION-x86_64-pc-windows-msvc
           curl -sSfL -o llvm.tar.xz https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VERSION/$name.tar.xz
-          tar -xJf llvm.tar.xz $name/bin/clang.exe $name/bin/lld-link.exe $name/LICENSE.TXT
+          tar -xJf llvm.tar.xz $name/bin/clang.exe $name/bin/lld-link.exe
           mkdir -p toolchain-windows
-          mv $name/bin/clang.exe $name/bin/lld-link.exe $name/LICENSE.TXT toolchain-windows/
+          mv $name/bin/clang.exe $name/bin/lld-link.exe toolchain-windows/
+          # the archive carries no licence file: LLVM's own, from the same tag
+          curl -sSfL -o toolchain-windows/LICENSE.TXT \
+            https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-$LLVM_VERSION/llvm/LICENSE.TXT
           rm -rf llvm.tar.xz $name
 
       - name: Configure
