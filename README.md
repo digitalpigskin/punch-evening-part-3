@@ -1,7 +1,7 @@
 # punch-evening-part-3
 
-A native PC **static recompilation** of an original Xbox title for Linux and Windows. The game's
-x86 code is translated to C++ at build time and runs on the
+A native PC **static recompilation** of *Fight Night Round 3* for the original Xbox (USA), for Linux
+and Windows. The game's x86 code is translated to C++ at build time and runs on the
 [XboxXBERecomp](https://github.com/digitalpigskin/XboxXBERecomp) host runtime: Vulkan graphics on
 Linux and Windows, an optional Direct3D 12 renderer on Windows, and SDL3 windowing, input and
 audio. It is not an emulator.
@@ -11,13 +11,11 @@ audio. It is not an emulator.
 > own disc image. The build reads your copy and generates the translated code locally; generated
 > code is never committed or distributed.
 
-> [!WARNING]
-> **Early bring-up.** The game does not run yet. See [docs/status.md](docs/status.md).
-
 ## Supported disc
 
 | | |
 | --- | --- |
+| Game | *Fight Night Round 3* |
 | Platform | Original Xbox |
 | Region | USA / NTSC-U |
 | Title ID | `45410086` |
@@ -29,10 +27,11 @@ Other regions and revisions are not supported.
 
 | Area | State |
 | --- | --- |
-| Build | Host tools on Linux and Windows. XDK 5849 symbols resolved: 172 of 240 functions, 12 of 12 data. |
-| Game | Not yet booting. |
+| Build | Linux and Windows. |
+| Game | Full fights in Play Now, ESPN Classic, Hard Hits and Career, one and two players, at 60 fps. |
+| Menus | A startup menu for settings and choosing the disc; an in-game menu (F1, or both sticks held in). |
 | Graphics | Vulkan (Linux, Windows); Direct3D 12 (Windows). |
-| Audio | DirectSound through SDL3. |
+| Audio | All six channels of the game's mix, through SDL3. |
 | Input | Gamepads through SDL3. |
 
 Details and open work: [docs/status.md](docs/status.md).
@@ -78,5 +77,9 @@ Earlier community ports by [djultra64](https://github.com/djultra64) and
 ## License
 
 The project's own code is licensed under the [GNU General Public License v3.0](LICENSE). The SDK
-keeps its own license. This is an unofficial, non-commercial fan project and is not affiliated
-with or endorsed by the game's publisher or developer.
+keeps its own license.
+
+This is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by, or
+sponsored by Electronic Arts, EA Sports or Microsoft. *Fight Night Round 3* and all other
+trademarks belong to their respective owners. The game is named only to say which disc the build
+works with; no logos or artwork are used.
