@@ -14,7 +14,7 @@ XDK library in the image is build 5849, so `config/game.toml` uses `xdk = 5849`.
 | Boot | Kernel, file system (disc image), D3D device on Vulkan, DirectSound. Loading screen draws and presents. |
 | Startup menu | Before the game: Play, Choose Game (a file browser a controller can drive), Settings, Graphics, Exit, and on the first start an offer of recommended settings (starting guesses, not yet measured here). The SDK's menu module in the Ringside theme. Checked on Linux with an SDK test pad: each screen, value changes saved to `settings.toml`, the exit confirm, Play into a fight. |
 | In-game menu | F1, or both stick clicks held for half a second, pauses the game under Resume, Settings, Graphics and Quit to desktop (the startup menu's pages; a setting that applies on the next start says "After restart"). B or Esc resumes. Quit asks first, with Keep playing focused. Checked on Linux with an SDK test pad over the attract-mode fight: the picture holds still while open, B resumes, Quit exits. |
-| Front end | Every main-menu mode and options screen opens and works with a controller; see Function coverage below. |
+| Front end | Every main-menu mode and options screen opens and works with a controller; see Function coverage below. The orange wipe between the title and Play Now is the game's own transition, as on the console. |
 | In game | Full fights to a decision in Play Now, ESPN Classic, Hard Hits and Career, one and two players. 60 fps, host render about 3 ms per frame (198 draws). Entrances and round ends run at 30 fps as the game asks (presentation interval 2, SDK #71). |
 | Audio | The game mixes into one 6-channel buffer; the SDK mixes all six (SDK #70), so the ring announcer, commentary and coach (centre channel) are heard. Before that only the front pair played and every voice was silent. Mixed output recorded with `XBE_DSOUND_DUMP`; heard by hand in fights. |
 | Performance | In a fight the game rewrites four 512 KB A8R8G8B8 textures in about two frames of three; uploading them costs about 0.4 ms a frame since SDK #78 (0.9 ms before). In a fight at 60 fps the whole process uses about 39% of one core (game thread 18%, render thread 17%); the host renders a frame in about 3.2 ms. Pacing at the main menu: no frame over 20 ms in 109 s. Memory flat at 195 MB over a 10-minute fight. AMD Ryzen 5 5600X, Radeon RX 6800, Linux, Vulkan. On an RTX 3060 (Linux, Vulkan), 17 frames over 20 ms in 35 s of a fight, from 72 before SDK #78. |
@@ -27,8 +27,6 @@ XDK library in the image is build 5849, so `config/game.toml` uses `xdk = 5849`.
   the walker drops three methods, each written once: `0x0208` and `0x1D7C` at start-up, `0x1710`
   about a second later. (`0x1B20`, the stage 0 texture palette, was the fourth; it no longer
   reaches the walker.) No screen checked so far shows an effect of the three.
-- **Menu transition.** One wipe between the title and Play Now showed an orange smear; whether
-  that is the original effect is not yet checked. It was not seen again in later runs.
 - **Deleting the active profile.** Its save is removed, but the Profile Manager keeps listing it
   as active until another profile is made active. Not yet compared with the console.
 - **Unresolved XDK functions.** 68 names are 0 in `config/game.toml`. `.XTLID` shows that 30
