@@ -48,7 +48,8 @@ Licenses
 - LICENSE: this project's code (GNU GPL v3). LICENSE-SDK: the recompilation SDK (MIT).
 - THIRD_PARTY.txt and the other license files: the libraries built into the program (SDL, Dear
   ImGui, toml++, stb), the DirectX Shader Compiler beside it, the Barlow fonts (SIL Open Font
-  License 1.1), and in the toolchain folder, the LLVM compiler and linker that build the game
+  License 1.1), Microsoft's Visual C++ runtime (vcruntime140.dll, redistributed under its
+  terms), and in the toolchain folder, the LLVM compiler and linker that build the game
   from your disc (Apache 2.0 with LLVM exceptions).
 
 This is an unofficial, non-commercial fan project, not affiliated with or endorsed by the game's

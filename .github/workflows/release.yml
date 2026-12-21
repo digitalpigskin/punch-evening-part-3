@@ -190,6 +190,15 @@ jobs:
           $bad = $imports | Where-Object { $_ -match '^(vcruntime|msvcp|ucrtbase)' }
           if ($bad) { Write-Host "::error::the exe needs the dynamic C++ runtime: $($bad -join ', ')"; exit 1 }
           if (-not (Test-Path "out\build\dist\dxcompiler.dll")) { Write-Host "::error::no dxcompiler.dll beside the exe"; exit 1 }
+      # the game module built on the player's PC imports vcruntime140.dll (module-kit/lib), which only PCs with the
+      # Visual C++ Redistributable have: it goes beside the exe, as Microsoft's redistribution terms allow
+      - name: The Visual C++ runtime DLL for the game module
+        shell: pwsh
+        run: |
+          $dll = Join-Path $env:VCToolsRedistDir "x64\Microsoft.VC143.CRT\vcruntime140.dll"
+          if (-not (Test-Path $dll)) { Write-Host "::error::no $dll"; exit 1 }
+          Copy-Item $dll out\build\dist\
+          Write-Host "vcruntime140.dll $((Get-Item $dll).VersionInfo.FileVersion)"
       - name: Package
         run: |
           set -euo pipefail
