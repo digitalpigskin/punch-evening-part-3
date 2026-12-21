@@ -50,6 +50,17 @@
             }
         },
         {
+            "name": "dist",
+            "displayName": "Distributable: no game code, built from the player's disc on first start",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded",
+                "CMAKE_POLICY_DEFAULT_CMP0091": "NEW",
+                "XBE_SPLIT_IMAGE": "ON"
+            }
+        },
+        {
             "name": "relwithdebinfo",
             "displayName": "RelWithDebInfo",
             "inherits": "base",
@@ -99,6 +110,15 @@
             }
         },
         {
+            "name": "linux-dist",
+            "displayName": "Linux distributable: no game code, built from the player's disc on first start (libstdc++ stays shared: the module uses its exception support)",
+            "inherits": "linux-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "XBE_SPLIT_IMAGE": "ON"
+            }
+        },
+        {
             "name": "linux-verbose",
             "displayName": "Linux verbose (RelWithDebInfo without NDEBUG)",
             "inherits": "linux-base",
@@ -141,6 +161,10 @@
             "configurePreset": "release-static"
         },
         {
+            "name": "dist",
+            "configurePreset": "dist"
+        },
+        {
             "name": "relwithdebinfo",
             "configurePreset": "relwithdebinfo"
         },
@@ -155,6 +179,10 @@
         {
             "name": "linux-relwithdebinfo",
             "configurePreset": "linux-relwithdebinfo"
+        },
+        {
+            "name": "linux-dist",
+            "configurePreset": "linux-dist"
         },
         {
             "name": "linux-verbose",

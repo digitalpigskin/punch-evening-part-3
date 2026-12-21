@@ -1,0 +1,239 @@
+name: release
+
+# The download for players: the executable with no game code, the kit it builds the game with from the
+# player's own disc, and clang and lld to build it (sdk/tools/release/package_split.py). Nothing here needs
+# the game. Run by hand for a test build (the archives are kept as the run's artifacts); a v* tag also
+# attaches them to that tag's release.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+  # a change to the packaging is tried on its pull request
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'scripts/release/**'
+      - 'CMakePresets.json'
+
+permissions:
+  contents: read
+
+env:
+  LLVM_VERSION: 22.1.8
+
+jobs:
+  toolchain-linux:
+    name: toolchain (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      # the player's compiler: LLVM's own clang; lld built here without libxml2 and with libstdc++ linked in,
+      # since LLVM's lld needs a libxml2 that not every distribution has
+      - name: Cache the toolchain
+        id: toolchain
+        uses: actions/cache@v4
+        with:
+          path: toolchain-linux
+          lookup-only: true
+          key: toolchain-linux-${{ env.LLVM_VERSION }}-ubuntu-24.04
+      - name: Build the toolchain
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          base=https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VERSION
+          curl -sSfL -o llvm.tar.xz $base/LLVM-$LLVM_VERSION-Linux-X64.tar.xz
+          tar -xJf llvm.tar.xz LLVM-$LLVM_VERSION-Linux-X64/bin/clang-${LLVM_VERSION%%.*}
+          curl -sSfL -o src.tar.xz $base/llvm-project-$LLVM_VERSION.src.tar.xz
+          tar -xJf src.tar.xz llvm-project-$LLVM_VERSION.src/{llvm,lld,cmake,third-party,libunwind/include}
+          sudo apt-get update && sudo apt-get install -y clang lld cmake ninja-build
+          cmake -S llvm-project-$LLVM_VERSION.src/llvm -B lld-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLLVM_USE_LINKER=lld \
+            -DLLVM_ENABLE_PROJECTS=lld -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_ZLIB=OFF \
+            -DLLVM_ENABLE_ZSTD=OFF -DLLVM_ENABLE_TERMINFO=OFF -DLLVM_ENABLE_LIBEDIT=OFF -DLLVM_INCLUDE_TESTS=OFF \
+            -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_APPEND_VC_REV=OFF \
+            "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc"
+          ninja -C lld-build lld
+          mkdir -p toolchain-linux
+          cp LLVM-$LLVM_VERSION-Linux-X64/bin/clang-${LLVM_VERSION%%.*} toolchain-linux/clang
+          cp lld-build/bin/lld toolchain-linux/ld.lld
+          cp llvm-project-$LLVM_VERSION.src/llvm/LICENSE.TXT toolchain-linux/
+          strip toolchain-linux/ld.lld
+          rm -rf llvm.tar.xz src.tar.xz LLVM-$LLVM_VERSION-Linux-X64 llvm-project-$LLVM_VERSION.src lld-build
+
+
+  linux:
+    name: package (Linux)
+    needs: toolchain-linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v=$GITHUB_REF_NAME; else v=$(git rev-parse --short HEAD); fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Install build tools and SDL's build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld cmake ninja-build python3 libvulkan-dev zlib1g-dev \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev libxtst-dev \
+            libwayland-dev libxkbcommon-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev libdrm-dev \
+            libgbm-dev libpulse-dev libpipewire-0.3-dev libasound2-dev libudev-dev libdbus-1-dev libibus-1.0-dev
+      - name: Vulkan headers
+        run: scripts/dev-setup.sh
+
+      - name: The toolchain
+        uses: actions/cache/restore@v4
+        with:
+          path: toolchain-linux
+          key: toolchain-linux-${{ env.LLVM_VERSION }}-ubuntu-24.04
+          fail-on-cache-miss: true
+
+      - name: Configure
+        run: cmake --preset linux-dist
+      - name: Build
+        run: cmake --build --preset linux-dist
+      - name: Check the executable
+        run: |
+          set -euo pipefail
+          exe=out/build/linux-dist/PunchEvening
+          strip --strip-unneeded "$exe"
+          readelf -d "$exe" | grep NEEDED
+          newest=$(objdump -T "$exe" | grep -o 'GLIBC_2\.[0-9]*' | sort -t. -k2 -n | tail -1)
+          echo "newest glibc symbol: $newest"
+          [ "$(printf '%s\n' "$newest" GLIBC_2.38 | sort -t. -k2 -n | tail -1)" = GLIBC_2.38 ] ||
+            { echo "::error::the executable needs $newest, newer than the README's glibc 2.38"; exit 1; }
+          # the game module takes its C++ exception support from the shared libstdc++ (GCC 13 or newer)
+          readelf -d "$exe" | grep -q 'libstdc++.so.6' || { echo "::error::libstdc++ is not shared"; exit 1; }
+          newest=$(objdump -T "$exe" | grep -o 'GLIBCXX_3\.4\.[0-9]*' | sort -t. -k3 -n | tail -1)
+          echo "newest libstdc++ symbol: $newest"
+          [ "${newest##*.}" -le 32 ] || { echo "::error::the executable needs $newest, newer than GCC 13's"; exit 1; }
+      - name: Package
+        run: |
+          set -euo pipefail
+          mkdir -p add
+          sed "s/@VERSION@/$VERSION/" scripts/release/README-linux.txt > add/README.txt
+          cp LICENSE add/LICENSE
+          cp sdk/LICENSE add/LICENSE-SDK
+          cp sdk/THIRD_PARTY.txt add/THIRD_PARTY.txt
+          cp sdk/res/fonts/OFL.txt add/Barlow-OFL.txt
+          python3 sdk/tools/release/package_split.py --build out/build/linux-dist --exe PunchEvening \
+            --clang toolchain-linux/clang --lld toolchain-linux/ld.lld --llvm-license toolchain-linux/LICENSE.TXT \
+            --add add/* --out dist/punch-evening-part-3-$VERSION-linux-x86_64.tar.gz
+          sha256sum dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: punch-evening-part-3-linux-x86_64
+          path: dist/*
+          compression-level: 0
+          retention-days: 14
+
+  windows:
+    name: package (Windows)
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v=$GITHUB_REF_NAME; else v=$(git rev-parse --short HEAD); fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Vulkan SDK (headers, loader library and the DirectX Shader Compiler)
+        uses: jakoch/install-vulkan-sdk-action@v1
+        with:
+          vulkan_version: latest
+          install_runtime: false
+          cache: true
+      - name: MSVC environment (clang links against the MSVC runtime and Windows SDK)
+        uses: ilammy/msvc-dev-cmd@v1
+
+      # the player's compiler: LLVM's own clang.exe and lld-link.exe
+      - name: Cache the toolchain
+        id: toolchain
+        uses: actions/cache@v4
+        with:
+          path: toolchain-windows
+          key: toolchain-windows-${{ env.LLVM_VERSION }}
+      - name: Fetch the toolchain
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          name=clang+llvm-$LLVM_VERSION-x86_64-pc-windows-msvc
+          curl -sSfL -o llvm.tar.xz https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VERSION/$name.tar.xz
+          tar -xJf llvm.tar.xz $name/bin/clang.exe $name/bin/lld-link.exe
+          mkdir -p toolchain-windows
+          mv $name/bin/clang.exe $name/bin/lld-link.exe toolchain-windows/
+          # the archive carries no licence file: LLVM's own, from the same tag
+          curl -sSfL -o toolchain-windows/LICENSE.TXT \
+            https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-$LLVM_VERSION/llvm/LICENSE.TXT
+          rm -rf llvm.tar.xz $name
+
+      - name: Configure
+        run: cmake --preset dist
+      - name: Build
+        run: cmake --build --preset dist
+      - name: Check the executable
+        shell: pwsh
+        run: |
+          $exe = "out\build\dist\PunchEvening.exe"
+          $imports = & llvm-readobj --coff-imports $exe | Select-String -Pattern '^\s*Name: (\S+\.dll)' |
+              ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique
+          Write-Host "DLL imports: $($imports -join ', ')"
+          $bad = $imports | Where-Object { $_ -match '^(vcruntime|msvcp|ucrtbase)' }
+          if ($bad) { Write-Host "::error::the exe needs the dynamic C++ runtime: $($bad -join ', ')"; exit 1 }
+          if (-not (Test-Path "out\build\dist\dxcompiler.dll")) { Write-Host "::error::no dxcompiler.dll beside the exe"; exit 1 }
+      # the game module built on the player's PC imports vcruntime140.dll (module-kit/lib), which only PCs with the
+      # Visual C++ Redistributable have: it goes beside the exe, as Microsoft's redistribution terms allow
+      - name: The Visual C++ runtime DLL for the game module
+        shell: pwsh
+        run: |
+          $dll = Join-Path $env:VCToolsRedistDir "x64\Microsoft.VC143.CRT\vcruntime140.dll"
+          if (-not (Test-Path $dll)) { Write-Host "::error::no $dll"; exit 1 }
+          Copy-Item $dll out\build\dist\
+          Write-Host "vcruntime140.dll $((Get-Item $dll).VersionInfo.FileVersion)"
+      - name: Package
+        run: |
+          set -euo pipefail
+          mkdir -p add
+          sed "s/@VERSION@/$VERSION/" scripts/release/README-windows.txt | sed 's/$/\r/' > add/README.txt
+          cp LICENSE add/LICENSE.txt
+          cp sdk/LICENSE add/LICENSE-SDK.txt
+          cp sdk/THIRD_PARTY.txt add/THIRD_PARTY.txt
+          cp sdk/res/fonts/OFL.txt add/Barlow-OFL.txt
+          cp scripts/release/licenses/DirectXShaderCompiler.txt add/DirectXShaderCompiler-LICENSE.txt
+          python sdk/tools/release/package_split.py --build out/build/dist --exe PunchEvening \
+            --clang toolchain-windows/clang.exe --lld toolchain-windows/lld-link.exe \
+            --llvm-license toolchain-windows/LICENSE.TXT \
+            --add add/* --out dist/punch-evening-part-3-$VERSION-windows-x64.zip
+          sha256sum dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: punch-evening-part-3-windows-x64
+          path: dist/*
+          compression-level: 0
+          retention-days: 14
+
+  publish:
+    name: attach to the release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${GITHUB_REF_NAME}" dist/* --clobber -R "${GITHUB_REPOSITORY}"

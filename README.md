@@ -55,6 +55,13 @@ On Windows, run `.\build.ps1` from PowerShell instead.
 The first build extracts `default.xbe` from your image, writes `config/game.toml` if it is missing,
 and recompiles the image. Output goes to `out/build/<preset>/`.
 
+### Distributable build
+
+The `linux-dist` and `dist` presets (`XBE_SPLIT_IMAGE`) build an executable that holds no game code
+and needs no disc to build. On its first start it builds the game from the player's own disc with a
+bundled clang and lld, and keeps the result in `module/` beside it. The
+[release workflow](.github/workflows/release.yml) packages these for Linux and Windows.
+
 ## Tested on
 
 | CPU | GPU | RAM | OS | Result |
