@@ -111,12 +111,11 @@
         },
         {
             "name": "linux-dist",
-            "displayName": "Linux distributable: no game code, built from the player's disc on first start",
+            "displayName": "Linux distributable: no game code, built from the player's disc on first start (libstdc++ stays shared: the module uses its exception support)",
             "inherits": "linux-base",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release",
-                "XBE_SPLIT_IMAGE": "ON",
-                "CMAKE_EXE_LINKER_FLAGS": "-static-libstdc++ -static-libgcc"
+                "XBE_SPLIT_IMAGE": "ON"
             }
         },
         {

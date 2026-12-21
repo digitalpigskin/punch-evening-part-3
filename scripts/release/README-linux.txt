@@ -8,8 +8,8 @@ game (USA). On the first start the game is built from your disc, on your compute
 This is a test build. Please report what doesn't work, with the log (see Problems).
 
 Requirements
-- 64-bit Linux with glibc 2.38 or newer (Ubuntu 24.04, Linux Mint 22, Fedora 39, Debian 13, Arch
-  and others).
+- 64-bit Linux with glibc 2.38 and libstdc++ from GCC 13 or newer (Ubuntu 24.04, Linux Mint 22,
+  Fedora 39, Debian 13, Arch, SteamOS and others).
 - A 64-bit x86 CPU from 2009 or later (SSE4.2), and a GPU with a current Vulkan driver.
 - About 1 GB of free memory and 1 GB of disk space for the first start.
 - A controller (Xbox-style layout). The menus also work with a keyboard and mouse.
