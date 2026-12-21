@@ -8,17 +8,17 @@ body:
         Do **not** attach game files, savestates, RAM dumps or decompiled code.
         Screenshots of the problem are fine in issues, but keep them out of commits.
   - type: input
-    id: commit
+    id: version
     attributes:
-      label: Commit
-      description: Output of `git rev-parse --short HEAD`
+      label: Version
+      description: A release package's version, as on the first line of its README.txt (for example v0.1.0), or for a source build the output of `git rev-parse --short HEAD`
     validations:
       required: true
   - type: input
     id: xbe
     attributes:
       label: default.xbe SHA-1
-      description: Output of `sha1sum assets/default.xbe` (supported is 347d3fbfbedcc4ecc25608c82add05b48037b0ef)
+      description: The log's "Game:" line ends with it (supported is 347d3fbfbedcc4ecc25608c82add05b48037b0ef)
     validations:
       required: true
   - type: input
@@ -44,4 +44,5 @@ body:
     id: log
     attributes:
       label: Log excerpt
+      description: From the logs folder. For a problem on the first start, include the "game module:" lines. The log names your system and folders; look it over first.
       render: text
