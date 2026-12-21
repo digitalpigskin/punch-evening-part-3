@@ -110,7 +110,7 @@ jobs:
           submodules: true
       - name: Version
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then v=$GITHUB_REF_NAME; else v=$(git rev-parse --short HEAD); fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v=$GITHUB_REF_NAME; else v=${GITHUB_SHA::7}; fi
           echo "VERSION=$v" >> "$GITHUB_ENV"
       - name: SDL's build dependencies
         run: |
@@ -188,7 +188,7 @@ jobs:
           submodules: true
       - name: Version
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then v=$GITHUB_REF_NAME; else v=$(git rev-parse --short HEAD); fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v=$GITHUB_REF_NAME; else v=${GITHUB_SHA::7}; fi
           echo "VERSION=$v" >> "$GITHUB_ENV"
       - name: Vulkan SDK (headers, loader library and the DirectX Shader Compiler)
         uses: jakoch/install-vulkan-sdk-action@v1
