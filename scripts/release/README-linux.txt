@@ -22,7 +22,8 @@ Set up
    found, Choose Game finds your disc image anywhere on the computer.
 3. The first time you choose Play, the game is built from your disc. A window shows how far it
    has got: a few minutes, longer on slower computers. Later starts go straight to the game.
-   The built game is kept in the module folder; delete that folder to build it again.
+   Closing the window stops the build; the next start carries on where it stopped. The built
+   game is kept in the module folder; delete that folder to build it again.
 
 Playing
 - The game's own menus work as on the console: A selects, B goes back, Start pauses. On the first
@@ -30,6 +31,9 @@ Playing
 - The menu: F1, or both thumbsticks pressed in for half a second, opens it over the game: Resume,
   Settings, Graphics and Quit to desktop. The startup menu has the same Settings and Graphics
   pages. Settings marked "After restart" are used from the next start.
+- Settings > Interface: Auto opens the startup menu to suit the device (full screen in Gaming
+  Mode on a Steam Deck or another handheld, or in Steam Big Picture); Desktop, TV or Handheld
+  chooses one.
 - Quit: Quit to desktop in that menu, or closing the window; both ask first during play. On
   the game's main menu, holding L + R + Back + Start for half a second also quits.
 - Settings are kept in settings.toml and saves in the hdd folder, both next to the game.
