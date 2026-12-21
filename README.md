@@ -36,6 +36,19 @@ Other regions and revisions are not supported.
 
 Details and open work: [docs/status.md](docs/status.md).
 
+## Download and play
+
+[Releases](https://github.com/digitalpigskin/punch-evening-part-3/releases) have a package for
+64-bit Linux (glibc 2.38 and libstdc++ from GCC 13 or newer) and for Windows 10 and 11. A package
+holds no game code: the first time you choose Play, it builds the game from your own disc with the
+compiler it carries. That takes a few minutes, longer on slower computers; later starts go
+straight to the game.
+
+1. Unpack the package and put your disc image (`.iso` or `.xiso`) in its `assets` folder.
+2. Run `PunchEvening` (`PunchEvening.exe` on Windows) and choose Play.
+
+The `README.txt` in the package covers controls, settings and where logs go.
+
 ## Building
 
 You need clang, CMake 3.25+, Ninja, Python 3 and Git. Linux also needs the Vulkan headers (fetched
@@ -66,10 +79,10 @@ bundled clang and lld, and keeps the result in `module/` beside it. The
 
 | CPU | GPU | RAM | OS | Result |
 | --- | --- | --- | --- | --- |
-| AMD Ryzen 5 5600X | AMD Radeon RX 6800 | 32 GB | Linux | Full fights in Play Now, ESPN Classic, Hard Hits and Career at 60 fps (Vulkan). |
+| AMD Ryzen 5 5600X | AMD Radeon RX 6800 | 32 GB | Linux | Full fights in Play Now, ESPN Classic, Hard Hits and Career at 60 fps (Vulkan). The release package's first start: 53 s. |
 | Intel Core i7-6700K | NVIDIA GeForce RTX 3060 12 GB | 16 GB | Linux | Scripted fight at 60 fps (Vulkan). |
-| Steam Deck (AMD Custom APU 0405) | Integrated (RADV) | 16 GB | SteamOS 3.9 | Scripted fight at 60 fps from the Linux release package, unchanged. |
-| AMD Ryzen 3 PRO 2200G | AMD Radeon Vega 8 (integrated) | 8 GB | Windows 11 | Scripted fight at 60 fps on Vulkan and Direct3D 12; the startup and in-game menus. |
+| Steam Deck (AMD Custom APU 0405) | Integrated (RADV) | 16 GB | SteamOS 3.9 | The Linux release package, unchanged: first start 132 s, then a scripted fight at 60 fps. |
+| AMD Ryzen 3 PRO 2200G | AMD Radeon Vega 8 (integrated) | 8 GB | Windows 11 | Scripted fight at 60 fps on Vulkan and Direct3D 12; the startup and in-game menus. The release package's first start: about 7 minutes. |
 
 Details: [docs/status.md](docs/status.md).
 
