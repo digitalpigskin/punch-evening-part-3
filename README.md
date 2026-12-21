@@ -39,7 +39,7 @@ Details and open work: [docs/status.md](docs/status.md).
 ## Download and play
 
 [Releases](https://github.com/digitalpigskin/punch-evening-part-3/releases) have a package for
-64-bit Linux (glibc 2.38 and libstdc++ from GCC 13 or newer) and for Windows 10 and 11. A package
+64-bit Linux (glibc 2.35 and libstdc++ from GCC 12 or newer) and for Windows 10 and 11. A package
 holds no game code: the first time you choose Play, it builds the game from your own disc with the
 compiler it carries. That takes a few minutes, longer on slower computers; later starts go
 straight to the game.
