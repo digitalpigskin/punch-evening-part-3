@@ -108,6 +108,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+      - name: Git may read the checkout (the container runs as another user than its owner)
+        run: git config --global --add safe.directory '*'
       - name: Version
         run: |
           if [ "$GITHUB_REF_TYPE" = tag ]; then v=$GITHUB_REF_NAME; else v=${GITHUB_SHA::7}; fi
