@@ -28,8 +28,9 @@ Set up
    game is kept in the module folder; delete that folder to build it again.
 
 Playing
-- The game's own menus work as on the console: A selects, B goes back, Start pauses. On the first
-  start the game asks you to create a profile, as on the console.
+- The game's own menus work as on the console: A selects, B goes back, Start pauses. Hold Y
+  for Help; it closes when you let go. On the first start the game asks you to create a
+  profile, as on the console.
 - The menu: F1, or both thumbsticks pressed in for half a second, opens it over the game: Resume,
   Settings, Graphics and Quit to desktop. The startup menu has the same Settings and Graphics
   pages. Settings marked "After restart" are used from the next start.
@@ -40,7 +41,8 @@ Playing
 - Settings are kept in settings.toml and saves in the hdd folder, both next to the game.
 
 Known issues
-- Y (Help) on the game's main menu does nothing.
+- Integrated graphics are not expected to hold 60 fps at 4K. A lower render scale, temporal
+  upscaling or the 30 fps mode, all in Graphics, help.
 
 Problems
 - Each start writes a new numbered log to the logs folder (punch-evening_001.log, then _002 ...).
