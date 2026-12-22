@@ -24,10 +24,12 @@ XDK library in the image is build 5849, so `config/game.toml` uses `xdk = 5849`.
 
 ## Open
 
-- **Push-buffer methods still dropped.** With BeginPush/EndPush decoded and SetPalette bound,
-  the walker drops three methods, each written once: `0x0208` (surface format) and `0x1D7C`
-  (anti-aliasing control) at start-up, `0x1710` about a second later. (`0x1B20`, the stage 0 texture palette, was the fourth; it no longer
-  reaches the walker.) No screen checked so far shows an effect of the three.
+- **Push-buffer methods dropped (no action needed so far).** The walker drops three methods.
+  `0x0208` (surface format, value 0) and `0x1D7C` (anti-aliasing control, value `0xFFFF0000`: off,
+  every sample enabled) are written once at start-up. `0x1710` (break vertex buffer cache) is written
+  once at start-up and then thousands of times in a fight; the Vulkan renderer copies vertices from
+  game memory or compares them with its last copy on every draw, so it has no stale vertices to
+  flush. No screen checked so far shows an effect of the three.
 - **Deleting the active profile.** Its save is removed, but the Profile Manager keeps listing it
   as active until another profile is made active. Not yet compared with the console.
 - **Unresolved XDK functions.** 68 names are 0 in `config/game.toml`. `.XTLID` shows that 30
