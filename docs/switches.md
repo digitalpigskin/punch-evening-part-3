@@ -43,7 +43,7 @@ code is the reference.
 | `XBE_FONT_Z0` | setting | `sdk/runtime/gpu/vulkan.cpp:3066` |  |
 | `XBE_FONT_ZALWAYS` | setting | `sdk/runtime/gpu/vulkan.cpp:2870` |  |
 | `XBE_FULL_WIDTH` | setting | `sdk/runtime/gpu/d3d12.cpp:1456` (+1 files) | ---- targets ---- Hor+ ultrawide widening: at app::HostAspect() (wider than 16:9, ultrawide on) the frame target is built wider than the guest's buffer by th... |
-| `XBE_HEADLESS` | setting | `sdk/runtime/app/game_module.cpp:354` (+3 files) | a window of the game's look while the build runs; false when it cannot open one (the build goes on without it) |
+| `XBE_HEADLESS` | setting | `sdk/runtime/app/game_module.cpp:369` (+3 files) | a window of the game's look while the build runs; false when it cannot open one (the build goes on without it) |
 | `XBE_LAUNCHER_KEYS` | setting | `sdk/runtime/app/launcher_sdl.cpp:52` | e.g. down,a,pad_b |
 | `XBE_LAUNCHER_PICK` | setting | `sdk/runtime/app/launcher_sdl.cpp:127` | e.g. /games/disc.iso\|/tmp/roster.csv |
 | `XBE_LAUNCHER_SHOT` | capture | `sdk/runtime/app/launcher_sdl.cpp:212` | a folder for the BMPs |
