@@ -94,6 +94,22 @@ Also seen, not used: while a fight is played the word at `0x564f18` points to `0
 menus and the pause screen it points into the heap.
 
 
+## Help opens while Y is held
+
+**Observed.** The main menu offers Y HELP, but after a press of Y (0.15 s and 0.40 s) the screen was
+still the plain main menu (issue #2).
+
+**Cause.** The game works this way; the check looked too late. `GUI/overlay.viv` and
+`GUI/custom.viv` hold the menu scripts the game loads (`FEAPT` holds a second set, which the
+executable's screen names do not match). Y is key code 305 there, both `SQUARE` and `HELP`. The
+main menu passes it to the default handler, which opens `controls/hlpPopup`, and that popup closes
+itself on the button's release (`HELP_RELEASE`, 1305). The main menu and Game Modes each set
+the popup's text when they open.
+
+**Verified.** The v0.2.0 Linux package with `PE3_PAD_CMD`, a frame saved with `CAPTURE` at each
+step: 2 s and 3.5 s into `Y 6` the Help panel is up ("Select/Continue", "Highlight item"); after the
+release it is gone, and 3 s after a `Y 0.4` there is nothing to see, as in the first check.
+
 ## Menu text is handed over when a screen is built
 
 `0x262D33` receives each string a menu screen shows, as UTF-16 (second stack argument), once when
