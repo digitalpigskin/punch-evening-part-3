@@ -1,0 +1,17 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Fight Night Round 3",
+  "wikidata": "Q2601461",
+  "system": "Xbox",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "files": [{ "name": "default.xbe", "sha1": "347d3fbfbedcc4ecc25608c82add05b48037b0ef" }]
+  },
+  "project": "Punch Evening Part 3",
+  "status": "playable",
+  "targets": ["Windows", "Linux", "Steam Deck"],
+  "toolchain": "XboxXBERecomp",
+  "approach": "Static recompilation; the game code is built on the player's machine from their own disc",
+  "notes": "Test builds. Full fights run at 60 fps on Windows and Linux. Bring your own disc image."
+}
