@@ -24,13 +24,10 @@ DESCRIPTOR_SECTOR = 32
 ATTR_DIRECTORY = 0x10
 CHUNK = 1 << 20
 
-# Known game-partition base offsets: trimmed image, XGD1 video+game layouts, XGD2/XGD3.
+# Known game-partition base offsets: a trimmed image, and a full disc image (video partition first).
 CANDIDATE_BASES = (
     0x00000000,
-    0x0000FD90000,
     0x00018300000,
-    0x00002080000,
-    0x000001FB20000,
 )
 SCAN_LIMIT = 0x1A000000  # bytes of the image scanned when no candidate base matches
 
