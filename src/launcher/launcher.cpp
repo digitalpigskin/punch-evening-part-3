@@ -68,7 +68,8 @@ float DrawLockup(float x, float y, const char* eyebrow) {
 
 // ---- recommended settings: the rules ----
 // Starting guesses: the values are College Football 2004's measured table (the same renderer, a game of the same
-// era), not yet measured in this game, so each row's line calls them a first suggestion.
+// era), not yet measured in this game, so each row's line calls them a first suggestion. The exception is integrated
+// graphics, measured on a Vega 8 at 1080p: a fight averages 59.9 fps with MSAA off and 53.1 with 2x.
 
 Rule Row(Rule::Machine m, uint64_t min_gpu_mib, uint32_t max_display_h, app::DisplayMode display, uint32_t msaa,
          uint32_t aniso, const char* basis) {
@@ -89,7 +90,7 @@ Rules MakeRules() {
               Row(M::Discrete, 6 * 1024, 0, kBorderless, 4, 16,
                   "A first suggestion for this card on a large screen. You can change any of these later in Graphics."),
               Row(M::Discrete, 0, 0, kBorderless, 4, 8, "A first suggestion for this card. You can change any of these later in Graphics."),
-              Row(M::Integrated, 0, 0, kBorderless, 2, 4,
+              Row(M::Integrated, 0, 0, kBorderless, 0, 4,
                   "A first suggestion for these graphics. You can change any of these later in Graphics.")};
     r.no_match = "The graphics card couldn't be read, so the game's own look.";
     r.low_ram_mib = 8 * 1024, r.low_ram_max_msaa = 2;
