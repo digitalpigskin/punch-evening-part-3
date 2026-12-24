@@ -72,10 +72,11 @@ float DrawLockup(float x, float y, const char* eyebrow) {
 // graphics, measured on a Vega 8 at 1080p: a fight averages 59.9 fps with MSAA off and 53.1 with 2x.
 
 Rule Row(Rule::Machine m, uint64_t min_gpu_mib, uint32_t max_display_h, app::DisplayMode display, uint32_t msaa,
-         uint32_t aniso, const char* basis) {
+         uint32_t aniso, const char* basis, uint32_t render_percent = 100) {
     Rule r;
     r.machine = m, r.min_gpu_mib = min_gpu_mib, r.max_display_h = max_display_h;
     r.values.display = display, r.values.msaa = msaa, r.values.aniso = aniso, r.values.basis = basis;
+    r.values.render_percent = render_percent;
     return r;
 }
 
@@ -90,8 +91,14 @@ Rules MakeRules() {
               Row(M::Discrete, 6 * 1024, 0, kBorderless, 4, 16,
                   "A first suggestion for this card on a large screen. You can change any of these later in Graphics."),
               Row(M::Discrete, 0, 0, kBorderless, 4, 8, "A first suggestion for this card. You can change any of these later in Graphics."),
+              // about 1080 lines drawn whatever the screen's height: a Vega 8 averages 59.9 fps in a fight with a 4K
+              // window at 50%; the 1440p row is not measured
+              Row(M::Integrated, 0, 1200, kBorderless, 0, 4,
+                  "A first suggestion for these graphics. You can change any of these later in Graphics."),
+              Row(M::Integrated, 0, 1600, kBorderless, 0, 4,
+                  "A first suggestion for these graphics at your screen size. You can change any of these later in Graphics.", 75),
               Row(M::Integrated, 0, 0, kBorderless, 0, 4,
-                  "A first suggestion for these graphics. You can change any of these later in Graphics.")};
+                  "A first suggestion for these graphics on a large screen. You can change any of these later in Graphics.", 50)};
     r.no_match = "The graphics card couldn't be read, so the game's own look.";
     r.low_ram_mib = 8 * 1024, r.low_ram_max_msaa = 2;
     return r;
