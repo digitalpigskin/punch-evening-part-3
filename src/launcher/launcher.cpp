@@ -69,7 +69,8 @@ float DrawLockup(float x, float y, const char* eyebrow) {
 // ---- recommended settings: the rules ----
 // Starting guesses: the values are College Football 2004's measured table (the same renderer, a game of the same
 // era), not yet measured in this game, so each row's line calls them a first suggestion. The exception is integrated
-// graphics, measured on a Vega 8 at 1080p: a fight averages 59.9 fps with MSAA off and 53.1 with 2x.
+// graphics, measured on a Vega 8 at 1080p: a fight averages 59.9 fps with MSAA off and 53.1 with 2x, and
+// the Steam Deck: 60 fps at 1280x800 with 2x, at 2.5 ms of GPU time a frame.
 
 Rule Row(Rule::Machine m, uint64_t min_gpu_mib, uint32_t max_display_h, app::DisplayMode display, uint32_t msaa,
          uint32_t aniso, const char* basis, uint32_t render_percent = 100) {
