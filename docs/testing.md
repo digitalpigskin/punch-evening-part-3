@@ -87,6 +87,8 @@ Menus sample input slowly; hold presses for about 0.4 s.
   (`texture_pack = true`) draws `textures/<anything>_<hash>.png` in their place, at any size. The
   hash is of the texture's contents, so names hold across runs. Vulkan only for now. Dumps and
   packs are game data: they stay out of the repository.
+- `PE3_PAD_SCRIPT` fights need a saved profile. Without one the script stops at the profile name screen, which also runs at
+  60 fps: check for `presentation interval 2` in the log (the entrances) or a captured frame before quoting a figure.
 - Resolution (Desktop, 720p, 1080p, 1440p, 4K at 16:9: `width`/`height`) and render resolution
   (`render_percent`: 100, 75, 67, 50) apply at once.
 - Temporal upscaling (`temporal_upscaling = true`, Vulkan and D3D12, applies on the next start, off with MSAA)
