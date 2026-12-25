@@ -40,6 +40,35 @@ decode each range into draws.
 **Verified.** Frames captured every 300 presents show the logo, the title screen and
 attract-mode fights. Before the change, the same captures were a single colour.
 
+## The knockdown count was black
+
+**Observed.** While the player's boxer was down, the screen was black except for the count. On a Radeon
+Vega 8 with Vulkan the scene also ran at about 23 fps where the game asks for 30.
+
+**Cause.** Three SDK faults, found with `CAPTURE` (`PE3_PAD_CMD`) during the count:
+
+- The game draws the referee, copies the frame to a 512x512 texture and draws it twice with blend
+  factors `0x8003`/`0x8004` (constant alpha) and blend colour `4C000000`. Both renderers used the
+  colour, which is 0, instead of the alpha.
+- The effect at `0x1111D0`-`0x11127C` saves the current vertex shader handle, sets its own and
+  restores it. The SDK kept the handle at device `+0x380`, but XDK 5849 has it at `+0x798`, so 0 was
+  restored and the next five inline draws (the ring around the count, the L and R markers and their
+  rings) were dropped for having no vertex size.
+- The scene reads two targets back a frame. The Vulkan buffers were in uncached memory, which the CPU
+  reads slowly.
+
+**Change.** All three are fixed in the SDK.
+
+**Verified.** Linux, Vulkan, Radeon RX 6800: the count shows the referee in double vision, the count in
+its ring and both stick markers, at the 30 fps the game asks for. The read-back wait falls from 8.1 ms
+to 2.1 ms a frame.
+Windows, Radeon Vega 8, Vulkan and Direct3D 12: the same picture. Vulkan rises from about 23.5 to
+30 fps, with the read-back wait down from 35.8 ms to 20.5 ms a frame; Direct3D 12 stays at 30 fps with
+a wait of about 22 ms.
+
+**Open.** Two small blur targets (128x128 and 64x64) stay black. The game gives those draws a
+perspective matrix instead of the 2D one, so nothing lands in them. Not yet compared with the console.
+
 ## P8 textures need `D3DDevice_SetPalette` bound
 
 The fight HUD (health and stamina meters and their frames) is drawn from a 256x256 P8 atlas. The 5849
