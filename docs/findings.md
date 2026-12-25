@@ -62,6 +62,9 @@ Vega 8 with Vulkan the scene also ran at about 23 fps where the game asks for 30
 **Verified.** Linux, Vulkan, Radeon RX 6800: the count shows the referee in double vision, the count in
 its ring and both stick markers, at the 30 fps the game asks for. The read-back wait falls from 8.1 ms
 to 2.1 ms a frame.
+Windows, Radeon Vega 8, Vulkan and Direct3D 12: the same picture. Vulkan rises from about 23.5 to
+30 fps, with the read-back wait down from 35.8 ms to 20.5 ms a frame; Direct3D 12 stays at 30 fps with
+a wait of about 22 ms.
 
 **Open.** Two small blur targets (128x128 and 64x64) stay black. The game gives those draws a
 perspective matrix instead of the 2D one, so nothing lands in them. Not yet compared with the console.
