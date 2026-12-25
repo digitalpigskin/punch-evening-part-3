@@ -81,7 +81,7 @@ bundled clang and lld, and keeps the result in `module/` beside it. The
 | --- | --- | --- | --- | --- |
 | AMD Ryzen 5 5600X | AMD Radeon RX 6800 | 32 GB | Linux | Full fights in Play Now, ESPN Classic, Hard Hits and Career at 60 fps (Vulkan). The release package's first start: 53 s. |
 | Intel Core i7-6700K | NVIDIA GeForce RTX 3060 12 GB | 16 GB | Linux | Scripted fight at 60 fps (Vulkan). |
-| Steam Deck (AMD Custom APU 0405) | Integrated (RADV) | 16 GB | SteamOS 3.9 | The Linux release package, unchanged: first start 132 s, then a scripted fight at 60 fps. |
+| Steam Deck (AMD Custom APU 0405) | Integrated (RADV) | 16 GB | SteamOS 3.9 | The Linux release package, unchanged: first start 132 s, then a scripted fight at 60 fps. Played by hand in Gaming Mode with the built-in controls. |
 | AMD Ryzen 3 PRO 2200G | AMD Radeon Vega 8 (integrated) | 8 GB | Windows 11 | Scripted fight at 60 fps on Vulkan and Direct3D 12; the startup and in-game menus. The release package's first start: about 7 minutes. |
 
 Details: [docs/status.md](docs/status.md).

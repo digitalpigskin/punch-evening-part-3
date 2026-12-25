@@ -5,7 +5,7 @@ A PC port of a 2006 boxing game from the original Xbox, made by static recompila
 download holds no game data and no game code: you need your own disc image of the original Xbox
 game (USA). On the first start the game is built from your disc, on your computer.
 
-This is a test build. Please report what doesn't work, with the log (see Problems).
+This is a public beta. Please report what doesn't work, with the log (see Problems).
 
 Requirements
 - 64-bit Linux with glibc 2.35 and libstdc++ from GCC 12 or newer (Ubuntu 22.04, Linux Mint 21,
@@ -40,8 +40,8 @@ Playing
 - Settings are kept in settings.toml and saves in the hdd folder, both next to the game.
 
 Known issues
-- Integrated graphics are not expected to hold 60 fps at 4K. A lower render scale, temporal
-  upscaling or the 30 fps mode, all in Graphics, help.
+- Integrated graphics are not expected to hold 60 fps at 4K with render scale at 100%. The
+  suggested settings lower it to 50%; the 30 fps mode in Graphics also helps.
 
 Problems
 - Each start writes a new numbered log to the logs folder (punch-evening_001.log, then _002 ...).

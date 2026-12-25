@@ -5,7 +5,7 @@ A PC port of a 2006 boxing game from the original Xbox, made by static recompila
 download holds no game data and no game code: you need your own disc image of the original Xbox
 game (USA). On the first start the game is built from your disc, on your computer.
 
-This is a test build. Please report what doesn't work, with the log (see Problems).
+This is a public beta. Please report what doesn't work, with the log (see Problems).
 
 Requirements
 - 64-bit Windows 10 or 11.
@@ -19,7 +19,7 @@ Set up
    to it. A full disc image or a trimmed xiso both work, named .iso or .xiso; the rest of the
    name doesn't matter. An extracted copy (default.xbe and the game's folders) also works.
 2. Run PunchEvening.exe. If Windows SmartScreen warns about an unrecognised app, choose More
-   info, then Run anyway: test builds are not signed. The startup menu opens: Play starts the
+   info, then Run anyway: the program is not signed. The startup menu opens: Play starts the
    game. If it says no game was found, Choose Game finds your disc image anywhere on the
    computer.
 3. The first time you choose Play, the game is built from your disc. A window shows how far it
@@ -41,8 +41,8 @@ Playing
 - Settings are kept in settings.toml and saves in the hdd folder, both next to the game.
 
 Known issues
-- Integrated graphics are not expected to hold 60 fps at 4K. A lower render scale, temporal
-  upscaling or the 30 fps mode, all in Graphics, help.
+- Integrated graphics are not expected to hold 60 fps at 4K with render scale at 100%. The
+  suggested settings lower it to 50%; the 30 fps mode in Graphics also helps.
 
 Problems
 - Each start writes a new numbered log to the logs folder (punch-evening_001.log, then _002 ...).
