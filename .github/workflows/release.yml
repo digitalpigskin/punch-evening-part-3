@@ -51,7 +51,7 @@ jobs:
       # since LLVM's lld needs a libxml2 that not every distribution has
       - name: Cache the toolchain
         id: toolchain
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: toolchain-linux
           lookup-only: true
@@ -124,7 +124,7 @@ jobs:
         run: scripts/dev-setup.sh
 
       - name: The toolchain
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: toolchain-linux
           key: toolchain-linux-${{ env.LLVM_VERSION }}-ubuntu-22.04
@@ -204,7 +204,7 @@ jobs:
       # the player's compiler: LLVM's own clang.exe and lld-link.exe
       - name: Cache the toolchain
         id: toolchain
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: toolchain-windows
           key: toolchain-windows-${{ env.LLVM_VERSION }}
