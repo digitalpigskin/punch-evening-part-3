@@ -170,7 +170,7 @@ jobs:
             --clang toolchain-linux/clang --lld toolchain-linux/ld.lld --llvm-license toolchain-linux/LICENSE.TXT \
             --add add/* --out dist/punch-evening-part-3-$VERSION-linux-x86_64.tar.gz
           sha256sum dist/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: punch-evening-part-3-linux-x86_64
           path: dist/*
@@ -261,7 +261,7 @@ jobs:
             --llvm-license toolchain-windows/LICENSE.TXT \
             --add add/* --out dist/punch-evening-part-3-$VERSION-windows-x64.zip
           sha256sum dist/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: punch-evening-part-3-windows-x64
           path: dist/*
